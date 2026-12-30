@@ -1,30 +1,15 @@
-1. Q001 How do I add a YouTube video?
-2. Q002 How can I let customers scan our Google Reviews display and go straight to writing a review?
-3. Q003 The YouTube Channel app won't accept the address with our @name in it. How can I find a working link in the page source?
-4. Q004 How do I pick my own background and text colors for events on our Outlook calendar screen?
-5. Q005 We're moving our signage videos from OneDrive to Dropbox. Both folders have video syncing enabled. How does support for our WMV files compare, and what format would you recommend for both?
-6. Q006 We'd like guests leaving the hotel to see where the roads are backed up nearby. Which app should we use, how do we center it on the hotel, and how fresh is the information?
-7. Q007 How do I transfer a paid OptiSigns screen license from one customer account to another?
-8. Q008 Our script writes to a private Google Sheet every minute. Why is the sign still showing old numbers, and how can I get the latest version on screen right now?
-9. Q009 How do I make our Twitch stream fill the TV without showing viewers' comments?
-10. Q010 When I assign signage to a Teams Rooms device, how do I keep the signs on while the room is idle and hide the room info banner?
-11. Q011 I want scheduled snapshots of our dashboard to land in a Teams channel. I've got the link from Teams Workflows. Where does it go in OptiSigns, and how can I test it without waiting for the next send?
-12. Q012 Why does our Google Drive folder play PDFs but skip our native Google Slides deck? How can I add the public deck to a playlist without converting it, and how much time should I allow for 12 slides at 4 seconds each?
-13. Q013 My Google Docs asset started showing a black screen after the file grew to 12 MB. What size should I get it down to?
-14. Q014 What's the best way to get a coffee stain out of a cotton shirt?
-15. Q015 What privacy settings should I use on Vimeo so our training video stays hidden there but plays on our signs?
-16. Q016 Our Teams channel is part of a loop with other announcements. How can we pick up where we left off each time the messages come back around?
-17. Q017 I already saved a Power BI report with three pages rotating. Why is Kiosk Mode grayed out, and what do I need to do to make that report interactive on a touch screen?
-18. Q018 How can I get a rolling seven-day list on our Google Calendar display, starting today and skipping events that have finished?
-19. Q019 We have a direct HLS feed for one screen and a web page with a video that won't start without a tap for another. Which app fits each source, and what can I try for the autoplay issue?
-20. Q020 How can I export a CSV from OptiSigns showing the exact times each YouTube video played on each screen last month?
-21. Q021 How do I let people reserve a room from their phones using the Microsoft Meeting Room display outside the door?
-22. Q022 Our PowerPoint has moving graphics and short clips. What should I upload so the audience sees the motion instead of a series of stills?
-23. Q023 Our YouTube Live Schedule was set for 9:00, but the stream only became available at 9:02 and the TVs missed it. How does the app check for a stream, and how should we time it next time?
-24. Q024 One screen should show a specific SharePoint page and another should cycle through news from the same site. Which OptiSigns app and which link should I use for each?
-25. Q025 I've found the comparison chart I want on Google Trends. How do I bring it into OptiSigns?
-26. Q026 Which outbound ports and hostnames should our firewall allow specifically for the OptiSigns Power BI app?
-27. Q027 I'm choosing between putting an Excel price list on the sign as a file or showing the web version. Which will keep working if the shop loses internet, and how would I update prices with that option?
-28. Q028 I've connected YouTube Analytics to Looker Studio. How do I get our channel's own figures into a ready-made report for the YouTube Dashboard app and check that it worked?
-29. Q029 How long should I bake a loaf of sourdough in a Dutch oven?
-30. Q030 We're planning a March 2027 company event. Can we still rely on the old Microsoft Teams Live app then, and which app and link should we use to show a Teams Town hall instead?
+1. Q01 I have a PowerPoint presentation with animations and videos. How can I put it on my TV without losing those effects?
+2. Q02 I changed some numbers in my Google Sheet, but my TV is still showing the old ones. Why hasn't it updated?
+3. Q03 I want customers to be able to leave a Google review while they're looking at our screen. How can I make that easy for them?
+4. Q04 I copied the link to my YouTube channel directly from my browser, but OptiSigns won't accept it. Am I doing something wrong?
+5. Q05 Can I show only upcoming events from our Google Calendar? I don't want people seeing meetings that have already finished.
+6. Q06 Our shop has unstable internet. I want to display a price list from Excel. Will it still show up if the internet goes down?
+7. Q07 I connected my Google Drive folder. The PDFs show up fine, but my Google Slides presentation doesn't appear at all. Why?
+8. Q08 We have a training video on Vimeo that we only want our employees to see. Can we display it on our office TVs without making it public?
+9. Q09 We have a small screen outside each meeting room. Can employees use their phones to book a room when they walk past it?
+10. Q10 Our YouTube livestream started a couple of minutes late, and the TVs never switched to it. How can we prevent that next time?
+11. Q11 I manage a hotel and want guests to see the traffic around us before they head out. Can OptiSigns do that?
+12. Q12 My Google Docs document used to work fine. After I added a lot of pictures, the screen went black. What could be causing this?
+13. Q13 We use SharePoint at work. I want one TV to show our company homepage and another to automatically show our latest announcements. How should I set them up?
+14. Q14 A client wants proof that their videos actually played on our screens last month. Is there a way to download a report showing when each video played?
+15. Q15 I accidentally paid for a screen using the wrong OptiSigns account. Can I move it to my other account without paying again?
