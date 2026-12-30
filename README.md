@@ -1,45 +1,55 @@
 # Velvet Viper
 
-Fetch English articles from the YouTube, Google Apps and Microsoft Apps sections
-of the OptiSigns Help Center. Each run writes one UTF-8 Markdown file per article
-to `articles/<id>.md`. The article ID keeps the path stable across title changes.
+A support chatbot that searches OptiSigns documentation and cites the original articles.
 
-## Run locally
+## Local setup
 
-Tested with Python 3.12. From the project directory in PowerShell, run
+Use Python 3.12 and run the following commands in PowerShell from the repository root.
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe main.py
-.\.venv\Scripts\python.exe chunk_articles.py
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
 ```
 
-Neither step needs an API key. Tests mock Zendesk. On first use, `tiktoken`
-may download the `cl100k_base` vocabulary and cache it locally.
+Tests mock Zendesk and OpenAI. On first use, `tiktoken` may download its vocabulary.
 
-## How it works
+## Workflow and source layout
 
-1. `zendesk.py` fetches each section in `SECTION_NAMES` and follows the next URL
-   returned by Zendesk until the last page.
-2. `converter.py` includes the article URL and section name in each file.
-   It normalizes non-breaking spaces outside code and removes known footer
-   messages while keeping app-specific support instructions. It replaces
-   images with their alt text in reading order, skipping empty and filename-only
-   descriptions. It does not download images or interpret pixels.
-3. `main.py` writes the results. Running it again replaces matching files and
-   leaves other files untouched. Generated articles are excluded from Git.
-4. `chunk_articles.py` reads the existing articles without calling Zendesk.
-   See `chunks/manifest.json` for the current filenames and local token counts.
-   Older files can remain when an article shrinks. No files are uploaded.
+| Run from the repository root | Source | Result |
+| --- | --- | --- |
+| `python main.py` | `src/ingestion/` | Fetch three Zendesk sections and write cleaned Markdown to `articles/<id>.md`. |
+| `python chunk_articles.py` | `src/chunking/` | Build hybrid chunks. `chunks/manifest.json` lists the current files and token counts. |
+| `python upload.py` | `src/indexing/` | Validate local files and preview the upload without contacting OpenAI. |
+| `python upload.py --apply` | `src/indexing/` | Upload documents and verify indexing in all three stores. |
+| `python chat.py` | `src/chatbot/` | Ask “How do I add a YouTube video?” using the default store. |
 
-## Hybrid chunking
+The last two commands use the paid API. Set `OPENAI_API_KEY` in the environment or
+create `.env` from `.env.sample` and enter the key there.
 
-Keep articles up to 900 tokens intact. For longer ones, use Markdown heading
-boundaries (H2, then H3), then whole blocks. Merge short sections under 150
-tokens when they fit. Each chunk includes the title, article URL, section and
-relevant parent headings within the 900-token limit. Only paragraph and token
-splits can repeat up to 100 tokens of body text. A single oversized block may
-require a token split. Compare the local preview against managed chunking before
-choosing a production strategy.
+```powershell
+python chat.py "How do I enable captions?" --store hybrid --save
+```
+
+Choose `default`, `static` or `hybrid`. GPT-6 Luna uses File Search once with up to
+five results. The CLI maps citations to article URLs. `--save` overwrites
+`state/last_answer_<store>.json` with the raw answer, queries, retrieval results,
+citations, token usage and latency.
+
+## Chunking and recovery
+
+The two managed stores share original files. Default uses 800 tokens with 400 overlap,
+Static uses 900 with 100 overlap. Hybrid keeps short articles intact and splits longer
+ones at H2, H3, then block boundaries to preserve instructions. Each chunk includes
+its source and headings within 900 tokens. Sections under 150 tokens are merged when
+possible. Only paragraph and token splits can repeat up to 100 body tokens.
+Hybrid uploads one file per local chunk with server settings 4096/0.
+
+Run one uploader at a time. Rerun after an interruption to reconcile
+`state/upload_manifest.json` with remote attributes and hashed filenames.
+Reindexing can temporarily affect search. File counts and local chunk counts do
+not establish the number of embeddings created by OpenAI.
+
+`evaluation/` contains 30 candidate questions and draft labels for manual review.
+The YouTube question is a separate sanity check.
