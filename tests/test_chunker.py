@@ -1,6 +1,6 @@
 import unittest
 
-from chunker import MAX_CHUNK_TOKENS, chunk_article, count_tokens, read_blocks
+from chunker import MAX_CHUNK_TOKENS, chunk_article, count_tokens, parse_article_metadata, read_blocks
 
 
 HEADER = "# Test guide\n\nArticle URL: https://example.com/guide\n\nSection: Apps\n\n"
@@ -14,6 +14,24 @@ class ChunkingTests(unittest.TestCase):
     def test_rejects_missing_source_metadata(self):
         with self.assertRaises(ValueError):
             chunk_article("# Guide\n\nJust a paragraph.")
+
+    def test_rejects_invalid_section_before_chunking(self):
+        invalid_sections = [
+            "Wrong field: Apps",
+            "Section:    ",
+            "Section: Apps\nUnexpected text",
+            "Section: " + "x" * 513,
+        ]
+        for section in invalid_sections:
+            with self.subTest(section=section):
+                markdown = HEADER.replace("Section: Apps", section) + "Body"
+                with self.assertRaisesRegex(ValueError, "Section"):
+                    chunk_article(markdown)
+
+    def test_section_accepts_512_characters(self):
+        name = "x" * 512
+        markdown = HEADER.replace("Section: Apps", "Section: " + name) + "Body"
+        self.assertEqual(parse_article_metadata(markdown).section_name, name)
 
     def test_keeps_reference_link_definitions(self):
         body = "Open [the guide][help].\n\n[help]: ../guide"

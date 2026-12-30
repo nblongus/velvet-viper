@@ -9,6 +9,7 @@ from markdown_it import MarkdownIt
 MAX_CHUNK_TOKENS = 900
 MIN_SECTION_TOKENS = 150
 MAX_OVERLAP_TOKENS = 100
+MAX_SECTION_LENGTH = 512
 
 parser = MarkdownIt().enable("table")
 tokenizer = tiktoken.get_encoding("cl100k_base")
@@ -23,9 +24,8 @@ class Block:
     tag: str
     text: str
 
-
+# use MarkdownIt to parse the article body into blocks, preserving headings, lists, tables, code fences, and paragraphs
 def read_blocks(body: str) -> list[Block]:
-    """Use the parser for boundaries and keep the original Markdown formatting."""
     lines = body.split("\n")
     blocks = []
     previous_end = 0
@@ -198,22 +198,45 @@ def split_sections(blocks: list[Block], prefix: str, heading: str) -> list[str]:
     return chunks
 
 
-def chunk_article(markdown: str) -> list[str]:
-    """Read the Title, Article URL and Section written by render_article."""
+@dataclass
+class ParsedArticle:
+    header: str
+    section_name: str
+    body: str
+
+
+def parse_article_metadata(markdown: str) -> ParsedArticle:
+    """Read the same three header lines for both chunking and upload."""
     markdown = markdown.strip("\r\n").replace("\r\n", "\n")
     parts = markdown.split("\n\n", maxsplit=3)
     if len(parts) != 4:
         raise ValueError("Expected an article with a title, URL, section and body")
 
-    title, source, section, body = parts
+    title, source, section_line, body = parts
     if not title.startswith("# ") or not body.strip():
         raise ValueError("Missing article title or body")
-    if not source.startswith("Article URL: ") or not section.startswith("Section: "):
-        raise ValueError("Missing article URL or section")
+    if not source.startswith("Article URL: "):
+        raise ValueError("Missing Article URL")
+    if not section_line.startswith("Section: ") or "\n" in section_line:
+        raise ValueError("Expected a single Section: line after Article URL")
 
+    section_name = section_line.removeprefix("Section: ").strip()
+    if not section_name or len(section_name) > MAX_SECTION_LENGTH:
+        raise ValueError(f"Section must contain 1 to {MAX_SECTION_LENGTH} characters")
+
+    header = f"{title}\n\n{source}\n\n{section_line}\n\n"
+    return ParsedArticle(header, section_name, body)
+
+
+def chunk_parsed_article(article: ParsedArticle) -> list[str]:
+    markdown = article.header + article.body
     if count_tokens(markdown) <= MAX_CHUNK_TOKENS:
         return [markdown]
 
-    prefix = f"{title}\n\n{source}\n\n{section}\n\n"
-    blocks = read_blocks(body)
-    return split_sections(blocks, prefix, "h2")
+    blocks = read_blocks(article.body)
+    return split_sections(blocks, article.header, "h2")
+
+
+def chunk_article(markdown: str) -> list[str]:
+    article = parse_article_metadata(markdown)
+    return chunk_parsed_article(article)
