@@ -1,0 +1,643 @@
+{
+  "checked_at_utc": "2026-12-30T16:58:27.821105+00:00",
+  "store": "vv-static",
+  "status": "completed",
+  "file_counts": {
+    "cancelled": 0,
+    "completed": 35,
+    "failed": 0,
+    "in_progress": 0,
+    "total": 35
+  },
+  "usage_bytes": 254459,
+  "chunk_settings": {
+    "max_chunk_size_tokens": 900,
+    "chunk_overlap_tokens": 100
+  },
+  "measured_files": 35,
+  "observed_chunks": 85,
+  "files_with_full_text_coverage": 35,
+  "method": "Per-article vector store search with article_id filter, ranker none, threshold 0, limit 50. Deduplicate returned spans per file and match to local Markdown. Character ranges are zero-based and end-exclusive. Whitespace-only gaps are ignored. Observed count, not a provider-reported embedding total.",
+  "articles": [
+    {
+      "article_id": "1500002131621",
+      "observed_chunks": 1,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "e1e8905907aad6417e65346f7a7512cc62f5f046ee046d1a6bd09b21cd1915c8",
+      "character_spans": [
+        [
+          0,
+          1154
+        ]
+      ]
+    },
+    {
+      "article_id": "16364134190355",
+      "observed_chunks": 1,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "98e8576ad92890aa554954513b9789ae9ad943752bdd3ca7ab7ca1bd199c3f5f",
+      "character_spans": [
+        [
+          0,
+          2545
+        ]
+      ]
+    },
+    {
+      "article_id": "360016254994",
+      "observed_chunks": 2,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "d35312e0a8aaaf701078bb8ddf3af6412d8d6ce639815de65bbaa0d4a357ea73",
+      "character_spans": [
+        [
+          0,
+          3454
+        ],
+        [
+          3053,
+          5751
+        ]
+      ]
+    },
+    {
+      "article_id": "360019517953",
+      "observed_chunks": 2,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "6947eb2804330634cdd95068937f3e4b7a91f3100b3ddbac440ab8ea31dd8655",
+      "character_spans": [
+        [
+          0,
+          3356
+        ],
+        [
+          3150,
+          5823
+        ]
+      ]
+    },
+    {
+      "article_id": "360024859713",
+      "observed_chunks": 6,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "f98acdd11f52d3094a6fd6026430b911dc358f5117cca4c57a923fd013409eb9",
+      "character_spans": [
+        [
+          0,
+          3574
+        ],
+        [
+          3134,
+          7095
+        ],
+        [
+          6701,
+          10416
+        ],
+        [
+          10079,
+          13909
+        ],
+        [
+          13503,
+          17393
+        ],
+        [
+          16959,
+          19197
+        ]
+      ]
+    },
+    {
+      "article_id": "360036250853",
+      "observed_chunks": 3,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "eb81ff234c44d1531d09fa0ce87af1bae8c8f77cd0532080b73b925feed7d9ae",
+      "character_spans": [
+        [
+          0,
+          3692
+        ],
+        [
+          3460,
+          7365
+        ],
+        [
+          6927,
+          9862
+        ]
+      ]
+    },
+    {
+      "article_id": "360037463934",
+      "observed_chunks": 3,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "e46925a40fae1a0a71209c87e3a8ac6738290b43a649e805e6cc3a9a113fba34",
+      "character_spans": [
+        [
+          0,
+          3606
+        ],
+        [
+          3365,
+          6588
+        ],
+        [
+          6439,
+          10087
+        ]
+      ]
+    },
+    {
+      "article_id": "360046859534",
+      "observed_chunks": 2,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "cd7b45c76e318fc18ff39610dd9b447944b3a8dee825a8e399a10e2b40f722d4",
+      "character_spans": [
+        [
+          0,
+          3314
+        ],
+        [
+          2976,
+          3794
+        ]
+      ]
+    },
+    {
+      "article_id": "360047499893",
+      "observed_chunks": 1,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "c3d64c7737f549d27e29234a4a92c958398216faed48b5777fcd6160b2b0e415",
+      "character_spans": [
+        [
+          0,
+          2649
+        ]
+      ]
+    },
+    {
+      "article_id": "360049518313",
+      "observed_chunks": 5,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "a6794b0612b46773fbd9e6a98f814d8bee2a68b57748694cabac8f9723de6ad2",
+      "character_spans": [
+        [
+          0,
+          3581
+        ],
+        [
+          3253,
+          6770
+        ],
+        [
+          6410,
+          9865
+        ],
+        [
+          9561,
+          13223
+        ],
+        [
+          13177,
+          14379
+        ]
+      ]
+    },
+    {
+      "article_id": "360050642833",
+      "observed_chunks": 3,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "6008e4d5f8a43a717c877cf9053b225b04f94782df341463d96eb322fa54a968",
+      "character_spans": [
+        [
+          0,
+          3599
+        ],
+        [
+          3226,
+          6911
+        ],
+        [
+          6476,
+          7442
+        ]
+      ]
+    },
+    {
+      "article_id": "360050664913",
+      "observed_chunks": 1,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "83c1960dfaf610f78853c4eab034a03e2b9e56cf3c79140e9b3dc6919cc808ed",
+      "character_spans": [
+        [
+          0,
+          2976
+        ]
+      ]
+    },
+    {
+      "article_id": "360050665253",
+      "observed_chunks": 5,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "9635fe5c59b40b210fb08ec3f1aca18e5d67a160b50145cdca4fe0959786b18b",
+      "character_spans": [
+        [
+          0,
+          3423
+        ],
+        [
+          3045,
+          6479
+        ],
+        [
+          6073,
+          9437
+        ],
+        [
+          9439,
+          12884
+        ],
+        [
+          12528,
+          13414
+        ]
+      ]
+    },
+    {
+      "article_id": "360050665413",
+      "observed_chunks": 4,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "eed5b638b4f2f025b5fe8087d13c3e781a683807c0810b67cece8872fca55288",
+      "character_spans": [
+        [
+          0,
+          3531
+        ],
+        [
+          3232,
+          6667
+        ],
+        [
+          6361,
+          9929
+        ],
+        [
+          9526,
+          12037
+        ]
+      ]
+    },
+    {
+      "article_id": "360051014713",
+      "observed_chunks": 3,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "2fc0efdde49a1def7788a9a78fc4082a4d9dbea0f6e4ea5c02b281100ba4eb44",
+      "character_spans": [
+        [
+          0,
+          3101
+        ],
+        [
+          2709,
+          6300
+        ],
+        [
+          5935,
+          8244
+        ]
+      ]
+    },
+    {
+      "article_id": "360052088413",
+      "observed_chunks": 2,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "db28f1d781a9e88b533490b9ac132c9added8c74aa06270674631aa2b009bb68",
+      "character_spans": [
+        [
+          0,
+          3437
+        ],
+        [
+          3087,
+          4260
+        ]
+      ]
+    },
+    {
+      "article_id": "360056977214",
+      "observed_chunks": 5,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "0c02ea52ba65491b0c8030cb3d15a69c6daeae5653c4819bf71d354a38ab92e7",
+      "character_spans": [
+        [
+          0,
+          3525
+        ],
+        [
+          3158,
+          6363
+        ],
+        [
+          5934,
+          9668
+        ],
+        [
+          9368,
+          12692
+        ],
+        [
+          12489,
+          13338
+        ]
+      ]
+    },
+    {
+      "article_id": "360058855273",
+      "observed_chunks": 1,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "5564d3417451d4cdc5c26752c2957bb3f3a330dafe73f281d08306302d19b26c",
+      "character_spans": [
+        [
+          0,
+          2860
+        ]
+      ]
+    },
+    {
+      "article_id": "360060202914",
+      "observed_chunks": 1,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "04eeb24ad4bf05566a0171c155744a3e331eed001a6f34ded19367fc41d22a91",
+      "character_spans": [
+        [
+          0,
+          2956
+        ]
+      ]
+    },
+    {
+      "article_id": "360060284174",
+      "observed_chunks": 2,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "b0c9cee47778e05809c2b9c9428cb2a808c761e23ce7b911e5365572c4cb4b75",
+      "character_spans": [
+        [
+          0,
+          3267
+        ],
+        [
+          2882,
+          4790
+        ]
+      ]
+    },
+    {
+      "article_id": "36911639377683",
+      "observed_chunks": 2,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "d31865098f5f52caa635867e5956bcfae7de1692553945c2e6261c85c9eaa8e4",
+      "character_spans": [
+        [
+          0,
+          3826
+        ],
+        [
+          3683,
+          6751
+        ]
+      ]
+    },
+    {
+      "article_id": "4404053129619",
+      "observed_chunks": 1,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "05c4d2c61393316d649fa23de5cb90c170baedbc8d0280fd91a9d002dfd1a0b5",
+      "character_spans": [
+        [
+          0,
+          2931
+        ]
+      ]
+    },
+    {
+      "article_id": "4406214738707",
+      "observed_chunks": 3,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "12b0bbd3130481295f8c84e41b080fe943ed074e27b4a0855909a900c93796e0",
+      "character_spans": [
+        [
+          0,
+          3550
+        ],
+        [
+          3186,
+          6425
+        ],
+        [
+          5962,
+          7144
+        ]
+      ]
+    },
+    {
+      "article_id": "4410655948563",
+      "observed_chunks": 1,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "743f8c55b2b71f34deb057c8e0894942338c890b759df618766849a7dbd760b5",
+      "character_spans": [
+        [
+          0,
+          2051
+        ]
+      ]
+    },
+    {
+      "article_id": "4411530012307",
+      "observed_chunks": 1,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "6467a8da59a3f68a4989e5751a82169f7c17a3d7634284406776fe3a75918bb9",
+      "character_spans": [
+        [
+          0,
+          3384
+        ]
+      ]
+    },
+    {
+      "article_id": "4414355658899",
+      "observed_chunks": 3,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "da04fe349257a486bc983edeacce6e3340c4a5a896c5461811a4d13de4002b95",
+      "character_spans": [
+        [
+          0,
+          3460
+        ],
+        [
+          3107,
+          6693
+        ],
+        [
+          6608,
+          8187
+        ]
+      ]
+    },
+    {
+      "article_id": "4414539282067",
+      "observed_chunks": 3,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "d3ee607189591b1a87477848340be24fd4d159ad88f2cf2e68f8978a4954b070",
+      "character_spans": [
+        [
+          0,
+          3667
+        ],
+        [
+          3304,
+          7051
+        ],
+        [
+          6784,
+          9628
+        ]
+      ]
+    },
+    {
+      "article_id": "4417940565139",
+      "observed_chunks": 2,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "fe155dbd82dd60ba9fba1525b6416ae2dafa769f7df3b846feae85985fb92b99",
+      "character_spans": [
+        [
+          0,
+          3431
+        ],
+        [
+          2975,
+          4240
+        ]
+      ]
+    },
+    {
+      "article_id": "4529298306963",
+      "observed_chunks": 2,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "e4cc59edcd0aa482231d9316c1f9eab3bea071f47f0dc307f2db927f53478793",
+      "character_spans": [
+        [
+          0,
+          3556
+        ],
+        [
+          3229,
+          6255
+        ]
+      ]
+    },
+    {
+      "article_id": "48626115821459",
+      "observed_chunks": 2,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "53382bb51d75fa58cbe9d1f0389667ad7a1a3e874e339edd4b76a3de7b0b5db7",
+      "character_spans": [
+        [
+          0,
+          3677
+        ],
+        [
+          3528,
+          6074
+        ]
+      ]
+    },
+    {
+      "article_id": "48656950622227",
+      "observed_chunks": 2,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "2de29d8a3888624fec6d3998c44c29db8655b0d0eb6b2c53298f11a23a42a0ef",
+      "character_spans": [
+        [
+          0,
+          3722
+        ],
+        [
+          3328,
+          6220
+        ]
+      ]
+    },
+    {
+      "article_id": "48751096814995",
+      "observed_chunks": 2,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "1842750e66d8231f07e992cb8bf2ee9e546f8053990333049c777fa2b6ee895d",
+      "character_spans": [
+        [
+          0,
+          3671
+        ],
+        [
+          3567,
+          6369
+        ]
+      ]
+    },
+    {
+      "article_id": "55416186918163",
+      "observed_chunks": 2,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "7ba2b626ab6df6a984ede00596eeb6825c407b989b2e9913807193a40dffa2b7",
+      "character_spans": [
+        [
+          0,
+          3718
+        ],
+        [
+          3395,
+          4282
+        ]
+      ]
+    },
+    {
+      "article_id": "55450681344915",
+      "observed_chunks": 5,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "194eec8358c0fbcebaa5d9cb45154daac5e53d9ada7982a756baf7faa7ef2a6a",
+      "character_spans": [
+        [
+          0,
+          3861
+        ],
+        [
+          3499,
+          7344
+        ],
+        [
+          6902,
+          10792
+        ],
+        [
+          10542,
+          14541
+        ],
+        [
+          14132,
+          15047
+        ]
+      ]
+    },
+    {
+      "article_id": "8369526604435",
+      "observed_chunks": 1,
+      "uncovered_nonspace_characters": 0,
+      "source_sha256": "07ff324efdb8a4ec016f6bf13435dceb967fba67539cd9137f366f7632cd4fa5",
+      "character_spans": [
+        [
+          0,
+          2285
+        ]
+      ]
+    }
+  ]
+}
