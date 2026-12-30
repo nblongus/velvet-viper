@@ -105,6 +105,38 @@ class AssistantTests(unittest.TestCase):
         self.assertEqual(text, f"Select YouTube in Apps.\n\nArticle URL: {url}")
         self.assertEqual(result["answer"], "Select YouTube in Apps.")
 
+    def test_source_labels_and_bare_links_render_once_per_article(self):
+        result = ask_question(self.client, SAMPLE_QUESTION, "vs_default")
+        url = "https://support.optisigns.com/hc/en-us/articles/42"
+        canonical = url + "-Guide"
+        (self.folder / "42.md").write_text(f"Article URL: {canonical}", encoding="utf-8")
+        for source in (
+            f"Article: {url}",
+            f"**Article URL:** {canonical}",
+            f"Setup details: [Guide]({url})",
+            f"Article URLs:\n{canonical}\n{url}#Setup",
+        ):
+            with self.subTest(source=source):
+                original = "Click Save.\n\n" + source
+                result["answer"] = original
+                displayed = format_answer(result, self.folder)
+                self.assertEqual(displayed, f"Click Save.\n\nArticle URL: {canonical}")
+                self.assertEqual(result["answer"], original)
+
+    def test_inline_links_keep_the_sentence_and_unrelated_links(self):
+        result = ask_question(self.client, SAMPLE_QUESTION, "vs_static")
+        base = "https://support.optisigns.com/hc/en-us/articles/"
+        result["results"].append({"file_id": "file-2", "attributes": {"article_id": "73"}})
+        result["answer"] = (
+            f"Setup guides: [Sites]({base}42-Sites) and [News]({base}73-News).\n"
+            f"See {base}42#Setup. Open [the portal](https://app.optisigns.com/)."
+        )
+        displayed = format_answer(result, self.folder)
+        self.assertIn("Setup guides: Sites and News.", displayed)
+        self.assertIn("See [1]. Open [the portal](https://app.optisigns.com/).", displayed)
+        self.assertEqual(displayed.count(base + "42"), 1)
+        self.assertEqual(displayed.count(base + "73"), 1)
+
     def test_empty_search_does_not_display_a_fabricated_answer(self):
         self.search["results"] = []
         result = ask_question(self.client, "Unrelated question", "vs_static")

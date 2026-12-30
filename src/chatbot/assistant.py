@@ -11,6 +11,11 @@ from src.indexing.upload_state import UploadState
 
 MODEL = "gpt-6-luna"
 MAX_RESULTS = 5
+ARTICLE_URL = re.compile(r"https://support\.optisigns\.com/hc/en-us/articles/(\d+)\b")
+ARTICLE_TARGET = ARTICLE_URL.pattern + r"[^\s()<>*\]]*"
+LINK_WITH_LABEL = re.compile(r"\[([^\]]+)\]\(" + ARTICLE_TARGET + r"\)")
+PLAIN_ARTICLE_LINK = re.compile(r"<?" + ARTICLE_TARGET + r">?")
+SOURCE_LABEL = re.compile(r"(?:articles?(?: urls?)?|sources?|setup details|setup guides?):", re.I)
 
 SYSTEM_PROMPT = """You are OptiBot, the customer-support bot for OptiSigns.com.
 • Tone: helpful, factual, concise.
@@ -152,34 +157,66 @@ def get_article_url(article_id: str, article_directory: Path) -> str:
     return base_url
 
 
-def format_answer(result: dict, article_directory: Path) -> str:
-    """Display source URLs from the original articles, even for hybrid chunks."""
-    if not result["results"]:
-        return "I couldn't find this information in the uploaded OptiSigns articles."
-
-    answer = result["answer"]
-    mentioned_articles = re.findall(r"https://support\.optisigns\.com/hc/en-us/articles/(\d+)", answer)
-    sources = []
+def collect_sources(result: dict, article_directory: Path) -> dict[str, str]:
+    """Group cited chunks by article ID, including short and slugged URLs."""
+    mentioned_articles = set(ARTICLE_URL.findall(result["answer"]))
+    sources = {}
     for match in result["results"]:
         attributes = match.get("attributes") or {}
         article_id = str(attributes.get("article_id", ""))
-        if not article_id.isdigit():
+        if not article_id.isdigit() or article_id in sources:
             continue
 
         # A retrieved file is not necessarily one the model cited.
         if match.get("file_id") not in result["cited_file_ids"] and article_id not in mentioned_articles:
             continue
-        url = get_article_url(article_id, article_directory)
-        if url not in sources:
-            sources.append(url)
+        sources[article_id] = get_article_url(article_id, article_directory)
+        if len(sources) == 3:
+            break
+    return sources
+
+
+def clean_citation_lines(answer: str, sources: dict[str, str]) -> str:
+    """Keep prose and link labels. Print each cited article URL only in the footer."""
+    numbers = {article_id: index for index, article_id in enumerate(sources, start=1)}
+
+    def keep_label(match):
+        label, article_id = match.groups()
+        if article_id in sources:
+            return label
+        return match.group(0)
+
+    def replace_inline_url(match):
+        article_id = match.group(1)
+        if article_id not in sources:
+            return match.group(0)
+        # Keep punctuation at the end of a sentence.
+        url = match.group(0)
+        punctuation = url[len(url.rstrip(".,;:!?")):]
+        return f"[{numbers[article_id]}]" + punctuation
 
     lines = []
     for line in answer.splitlines():
-        if not line.lstrip(" -*\t").startswith("Article URL:"):
-            lines.append(line)
+        # Handle "Article: URL", bold labels and a heading followed by bare URLs.
+        without_links = LINK_WITH_LABEL.sub("", line)
+        without_links = PLAIN_ARTICLE_LINK.sub("", without_links)
+        label = without_links.strip(" \t-*,;|•")
+        if SOURCE_LABEL.fullmatch(label) or (not label and ARTICLE_URL.search(line)):
+            continue
 
-    text = "\n".join(lines).strip()
+        line = LINK_WITH_LABEL.sub(keep_label, line)
+        lines.append(PLAIN_ARTICLE_LINK.sub(replace_inline_url, line))
+    return "\n".join(lines).strip()
+
+
+def format_answer(result: dict, article_directory: Path) -> str:
+    """Display source URLs from the original articles, even for hybrid chunks."""
+    if not result["results"]:
+        return "I couldn't find this information in the uploaded OptiSigns articles."
+
+    sources = collect_sources(result, article_directory)
+    text = clean_citation_lines(result["answer"], sources)
     if sources:
-        citations = "\n".join(f"Article URL: {url}" for url in sources[:3])
+        citations = "\n".join(f"Article URL: {url}" for url in sources.values())
         return f"{text}\n\n{citations}"
     return text or "I couldn't verify a source for this answer."
