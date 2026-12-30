@@ -12,11 +12,12 @@ Tested with Python 3.12. From the project directory in PowerShell, run
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe main.py
+.\.venv\Scripts\python.exe chunk_articles.py
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-The scraper uses the public Zendesk API. No API key is needed for this step.
-The tests use simulated HTTP responses and run offline.
+Neither step needs an API key. Tests mock Zendesk. On first use, `tiktoken`
+may download the `cl100k_base` vocabulary and cache it locally.
 
 ## How it works
 
@@ -29,6 +30,16 @@ The tests use simulated HTTP responses and run offline.
    descriptions. It does not download images or interpret pixels.
 3. `main.py` writes the results. Running it again replaces matching files and
    leaves other files untouched. Generated articles are excluded from Git.
+4. `chunk_articles.py` reads the existing articles without calling Zendesk.
+   See `chunks/manifest.json` for the current filenames and local token counts.
+   Older files can remain when an article shrinks. No files are uploaded.
 
-For a quick check, open `articles/360051014713.md` and find the steps for adding
-a YouTube video and the link to the original article.
+## Hybrid chunking
+
+Keep articles up to 900 tokens intact. For longer ones, use Markdown heading
+boundaries (H2, then H3), then whole blocks. Merge short sections under 150
+tokens when they fit. Each chunk includes the title, article URL, section and
+relevant parent headings within the 900-token limit. Only paragraph and token
+splits can repeat up to 100 tokens of body text. A single oversized block may
+require a token split. Compare the local preview against managed chunking before
+choosing a production strategy.
