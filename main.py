@@ -5,7 +5,7 @@ from pathlib import Path
 import httpx
 
 from converter import render_article
-from zendesk import SECTION_IDS, fetch_section
+from zendesk import SECTION_NAMES, fetch_section
 
 
 def main() -> None:
@@ -14,7 +14,7 @@ def main() -> None:
     total_articles = 0
 
     with httpx.Client(timeout=30.0) as client:
-        for section_id in SECTION_IDS:
+        for section_id in SECTION_NAMES:
             articles_in_section = 0
 
             for article in fetch_section(client, section_id):

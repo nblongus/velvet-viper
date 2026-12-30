@@ -1,8 +1,9 @@
 import unittest
 
 import httpx
+from bs4 import BeautifulSoup
 
-from converter import convert_body, render_article
+from converter import convert_body, render_article, replace_images_with_descriptions
 from zendesk import Article, fetch_section
 
 
@@ -37,17 +38,19 @@ class ZendeskTests(unittest.TestCase):
 
         transport = httpx.MockTransport(respond_to_request)
         with httpx.Client(transport=transport) as client:
-            articles = list(fetch_section(client, 42))
+            articles = list(fetch_section(client, 26324064516755))
 
         self.assertEqual(len(requested_urls), 2)
         first_request_url = requested_urls[0]
-        self.assertIn("/sections/42/articles.json", first_request_url.path)
+        self.assertIn("/sections/26324064516755/articles.json", first_request_url.path)
         self.assertEqual(first_request_url.params["page[size]"], "100")
         self.assertEqual(str(requested_urls[1]), second_page_url)
 
         self.assertEqual(len(articles), 2)
         self.assertEqual(articles[0].id, 1)
         self.assertEqual(articles[1].id, 2)
+        self.assertEqual(articles[0].section_name, "Google Apps")
+        self.assertEqual(articles[1].section_name, "Google Apps")
 
     def test_failed_request_is_not_treated_as_an_empty_section(self):
         def respond_with_rate_limit(request):
@@ -66,12 +69,19 @@ class MarkdownTests(unittest.TestCase):
             <h2>Setup</h2><a href="../guide">Guide</a>
             <pre><code>if ready:\n    start()</code></pre>
         """
-        article = Article(id=42, title="Demo", url="https://example.com/demo", body=body)
+        article = Article(
+            id=42,
+            title="Demo",
+            url="https://example.com/demo",
+            body=body,
+            section_name="Google Apps",
+        )
         result = render_article(article)
 
         self.assertTrue(result.startswith("# Demo\n\nArticle URL: https://example.com/demo"))
+        self.assertIn("\nSection: Google Apps\n", result)
         self.assertIn("[Jump](#Setup)", result)
-        self.assertIn('<a id="Setup"></a>', result)
+        self.assertNotIn("<a ", result)
         self.assertIn("## Setup", result)
         self.assertIn("[Guide](../guide)", result)
         self.assertIn("```\nif ready:\n    start()\n```", result)
@@ -86,6 +96,14 @@ class MarkdownTests(unittest.TestCase):
         expected = "Open Apps.\n\n[Image: Select YouTube]\n\nSave."
         self.assertEqual(convert_body(html), expected)
 
+    def test_removes_image_when_alt_is_none(self):
+        document = BeautifulSoup('<img src="example.png">', "html.parser")
+        document.img.attrs["alt"] = None
+
+        replace_images_with_descriptions(document)
+
+        self.assertIsNone(document.find("img"))
+
     def test_keeps_a_description_that_mentions_a_filename(self):
         html = '<img alt="Select a file.png">'
         self.assertEqual(convert_body(html), "[Image: Select a file.png]")
@@ -99,8 +117,69 @@ class MarkdownTests(unittest.TestCase):
         """
         self.assertEqual(convert_body(html), "Press **Save**.")
 
+    def test_normalizes_spaces_except_in_code(self):
+        html = """
+            <p>Click&nbsp;Save and select <code>a&nbsp;b</code>.</p>
+            <pre>first&nbsp;line</pre>
+        """
+        result = convert_body(html)
+
+        self.assertIn("Click Save", result)
+        self.assertIn("a\u00a0b", result)
+        self.assertIn("first\u00a0line", result)
+
+    def test_removes_closing_promotion_and_support_message(self):
+        html = """
+            <p>Click Save.</p>
+            <hr>
+            <h3>That’s all!</h3>
+            <p>OptiSigns is the leader in <a href="/">digital signage software</a>.
+            If you have any additional questions, concerns or any feedback about
+            OptiSigns, feel free to reach out to our support team at&nbsp;<a
+            href="mailto:support@optisigns.com">support@optisigns.com</a>.</p>
+        """
+        self.assertEqual(convert_body(html), "Click Save.")
+
+    def test_removes_feedback_before_related_links(self):
+        html = """
+            <p>Open Apps.</p>
+            <div>If you have feedback on how to make the how-to guides better,
+            please let us know at: support@optisigns.com</div>
+            <hr>
+            <h2>Related Articles</h2>
+            <p><a href="../guide">Guide</a></p>
+        """
+        result = convert_body(html)
+
+        self.assertNotIn("support@optisigns.com", result)
+        self.assertIn("## Related Articles", result)
+        self.assertIn("[Guide](../guide)", result)
+
+    def test_keeps_support_instructions_and_messages_in_the_body(self):
+        html = """
+            <p>If you have any additional questions, concerns or any feedback about
+            OptiSigns, feel free to reach out to our support team at support@optisigns.com.</p>
+            <h2>Contact Support</h2>
+            <p>For help with the Dropbox app, contact support@optisigns.com.</p>
+        """
+        result = convert_body(html)
+        self.assertEqual(result.count("support@optisigns.com"), 2)
+
+    def test_preserves_footer_text_inside_a_code_example(self):
+        html = """
+            <div><pre>If you have feedback on how to make the how-to guides better,
+            please let us know at: support@optisigns.com</pre></div>
+        """
+        self.assertIn("support@optisigns.com", convert_body(html))
+
     def test_empty_article_is_rejected(self):
-        article = Article(id=42, title="Demo", url="https://example.com", body="<img>")
+        article = Article(
+            id=42,
+            title="Demo",
+            url="https://example.com",
+            body="<img>",
+            section_name="Google Apps",
+        )
 
         with self.assertRaises(ValueError):
             render_article(article)

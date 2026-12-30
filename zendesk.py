@@ -7,11 +7,11 @@ import httpx
 
 
 BASE_URL = "https://support.optisigns.com/api/v2/help_center/en-us"
-SECTION_IDS = (
-    26324076807315,  # YouTube & Other Video Platforms
-    26324064516755,  # Google Apps
-    26324023523603,  # Microsoft Apps
-)
+SECTION_NAMES = {
+    26324076807315: "YouTube & Other Video Platforms",
+    26324064516755: "Google Apps",
+    26324023523603: "Microsoft Apps",
+}
 
 
 @dataclass(frozen=True)
@@ -20,6 +20,7 @@ class Article:
     title: str
     url: str
     body: str
+    section_name: str
 
 
 def fetch_section(client: httpx.Client, section_id: int) -> Iterator[Article]:
@@ -48,6 +49,7 @@ def fetch_section(client: httpx.Client, section_id: int) -> Iterator[Article]:
                 title=article_data["title"],
                 url=article_data["html_url"],
                 body=article_data["body"],
+                section_name=SECTION_NAMES[section_id],
             )
             yield article
 

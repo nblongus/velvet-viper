@@ -20,9 +20,11 @@ The tests use simulated HTTP responses and run offline.
 
 ## How it works
 
-1. `zendesk.py` fetches each section in `SECTION_IDS` and follows the next URL
+1. `zendesk.py` fetches each section in `SECTION_NAMES` and follows the next URL
    returned by Zendesk until the last page.
-2. `converter.py` keeps the article URL, headings, links and code. It replaces
+2. `converter.py` includes the article URL and section name in each file.
+   It normalizes non-breaking spaces outside code and removes known footer
+   messages while keeping app-specific support instructions. It replaces
    images with their alt text in reading order, skipping empty and filename-only
    descriptions. It does not download images or interpret pixels.
 3. `main.py` writes the results. Running it again replaces matching files and

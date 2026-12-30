@@ -1,8 +1,6 @@
 """Convert Zendesk article bodies from HTML to Markdown."""
 
-from html import escape
-
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, Tag
 from markdownify import MarkdownConverter
 
 from zendesk import Article
@@ -10,24 +8,74 @@ from zendesk import Article
 
 IMAGE_EXTENSIONS = ("png", "jpg", "jpeg", "gif", "webp", "svg", "bmp", "avif")
 
+PROMOTIONAL_SENTENCE = "OptiSigns is the leader in digital signage software."
+SUPPORT_MESSAGE = (
+    "If you have any additional questions, concerns or any feedback about OptiSigns, "
+    "feel free to reach out to our support team at support@optisigns.com"
+)
+FEEDBACK_MESSAGE = (
+    "If you have feedback on how to make the how-to guides better, "
+    "please let us know at: support@optisigns.com"
+)
 
-class ArticleConverter(MarkdownConverter):
-    def convert_a(self, link, text, parent_tags):
-        """Keep the targets of links in the article's table of contents."""
-        markdown_link = super().convert_a(link, text, parent_tags)
+# delete hidden space "\u00a0" in prose but not in code examples
+def normalize_spaces(document: BeautifulSoup) -> None:
+    """Replace non-breaking spaces in prose without changing code examples."""
+    for text in document.find_all(string=True):
+        if "\u00a0" not in text:
+            continue
+        if text.find_parent(["pre", "code"]):
+            continue
 
-        # Zendesk often puts an empty <a name="Setup"></a> before a heading.
-        anchor_name = link.get("name") or link.get("id")
-        if not anchor_name:
-            return markdown_link
+        normalized_text = text.replace("\u00a0", " ")
+        text.replace_with(normalized_text)
 
-        safe_anchor_name = escape(anchor_name)
-        anchor = f'<a id="{safe_anchor_name}"></a>'
-        return anchor + markdown_link
+def is_standard_footer(text: str) -> bool:
+    # Compare complete messages so we keep troubleshooting instructions.
+    text = " ".join(text.split())
+    text = text.removesuffix(".")
+    text = text.replace("concerns, or", "concerns or")
+
+    if text == SUPPORT_MESSAGE or text == FEEDBACK_MESSAGE:
+        return True
+
+    return text == PROMOTIONAL_SENTENCE + " " + SUPPORT_MESSAGE
 
 
+def is_at_end_of_article(paragraph: Tag) -> bool:
+    # A list of related links can follow the article's closing message.
+    last_text = paragraph.find_all(string=True)[-1]
+    for text in last_text.find_all_next(string=True):
+        next_text = text.strip()
+        if next_text:
+            return next_text == "Related Articles"
+    return True
+
+
+def remove_standard_footer(document: BeautifulSoup) -> None:
+    for paragraph in document.find_all(["p", "div"]):
+        if not is_standard_footer(paragraph.get_text()):
+            continue
+        if paragraph.find(["pre", "code"]) or paragraph.find_parent(["pre", "code"]):
+            continue
+        if not is_at_end_of_article(paragraph):
+            continue
+
+        heading = paragraph.find_previous_sibling()
+        if heading and heading.name == "h3":
+            if heading.get_text(strip=True) in ("That's all!", "That’s all!"):
+                heading.decompose()
+
+        divider = paragraph.find_previous_sibling()
+        if divider and divider.name == "hr":
+            divider.decompose()
+
+        paragraph.decompose()
+        return
+
+
+# check if the description looks like a filename with an image extension
 def is_image_filename(description: str) -> bool:
-    # Keep descriptions like "Select a file.png" even if they end in .png.
     if " " in description:
         return False
 
@@ -37,10 +85,10 @@ def is_image_filename(description: str) -> bool:
 
     return extension.lower() in IMAGE_EXTENSIONS
 
-
+# Replace image tags with their descriptions.
 def replace_images_with_descriptions(document: BeautifulSoup) -> None:
     for image in document.find_all("img"):
-        alternative_text = image.get("alt", "")
+        alternative_text = image.get("alt") or ""
         words = alternative_text.split()
         description = " ".join(words)
 
@@ -50,17 +98,17 @@ def replace_images_with_descriptions(document: BeautifulSoup) -> None:
 
         image.replace_with(f"[Image: {description}]")
 
-
+# Convert HTML to Markdown using markdownify, with some customizations.
 def convert_body(html: str) -> str:
     document = BeautifulSoup(html, "html.parser")
 
-    unwanted_elements = document.select(
-        "script, style, nav, [role='navigation'], .advertisement"
-    )
+    unwanted_elements = document.select("script, style, nav, [role='navigation'], .advertisement")
     for element in unwanted_elements:
         element.decompose()
 
+    normalize_spaces(document)
     replace_images_with_descriptions(document)
+    remove_standard_footer(document)
 
     for table in document.find_all("table"):
         table_text = table.get_text(strip=True)
@@ -68,11 +116,11 @@ def convert_body(html: str) -> str:
             table.decompose()
 
     # ATX headings use # for titles, ## for sections, and so on.
-    converter = ArticleConverter(heading_style="ATX", bullets="-")
+    converter = MarkdownConverter(heading_style="ATX", bullets="-")
     markdown_body = converter.convert_soup(document)
     return markdown_body.strip()
 
-
+# create a Markdown file with the article title, URL, and converted body
 def render_article(article: Article) -> str:
     html_body = article.body or ""
     markdown_body = convert_body(html_body)
@@ -80,6 +128,8 @@ def render_article(article: Article) -> str:
     if not markdown_body:
         raise ValueError(f"Empty article after conversion: {article.id}")
 
-    title = f"# {article.title}"
+    clean_title = article.title.replace("\u00a0", " ")
+    title = f"# {clean_title}"
     source = f"Article URL: {article.url}"
-    return f"{title}\n\n{source}\n\n{markdown_body}\n"
+    section = f"Section: {article.section_name}"
+    return f"{title}\n\n{source}\n\n{section}\n\n{markdown_body}\n"
