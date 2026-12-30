@@ -1,0 +1,1236 @@
+[
+  {
+    "id": "Q001",
+    "question": "How do I add a YouTube video?",
+    "category": "how_to",
+    "difficulty": "easy",
+    "is_sanity_check": true,
+    "answerable": true,
+    "expected_article_ids": [
+      "360051014713"
+    ],
+    "expected_facts": [
+      "Open Apps from Files/Assets.",
+      "Choose the YouTube app for a single video.",
+      "The video must be public or unlisted.",
+      "Paste the video link into URL.",
+      "Save the YouTube asset.",
+      "To display it, edit the target screen under Screens.",
+      "Set Content Type to Asset.",
+      "Use Change to select the saved YouTube asset.",
+      "Save the screen settings."
+    ],
+    "reference_answer": "Go to Files/Assets > Apps > YouTube. Paste a public or unlisted video link into URL and click Save. To display it, go to Screens > Edit, set Content Type to Asset, click Change, select the saved video and save the screen.",
+    "evidence": [
+      {
+        "article_id": "360051014713",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360051014713-How-to-Use-YouTube-with-OptiSigns",
+        "heading": "What You'll Need",
+        "supporting_text": "- A link to a public or unlisted YouTube video or Short"
+      },
+      {
+        "article_id": "360051014713",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360051014713-How-to-Use-YouTube-with-OptiSigns",
+        "heading": "Creating a YouTube App",
+        "supporting_text": "From the OptiSigns portal, go to **Files/Assets** and select **Apps**."
+      },
+      {
+        "article_id": "360051014713",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360051014713-How-to-Use-YouTube-with-OptiSigns",
+        "heading": "Creating a YouTube App",
+        "supporting_text": "Search for **YouTube** and select the **YouTube** app."
+      },
+      {
+        "article_id": "360051014713",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360051014713-How-to-Use-YouTube-with-OptiSigns",
+        "heading": "Creating a YouTube App",
+        "supporting_text": "- **URL** - The link to your YouTube video. This is the only required field. You can paste:"
+      },
+      {
+        "article_id": "360051014713",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360051014713-How-to-Use-YouTube-with-OptiSigns",
+        "heading": "Playback Options",
+        "supporting_text": "Now hit **Save**. You'll have created a YouTube app, and it will appear in your **Files/Assets**."
+      },
+      {
+        "article_id": "360051014713",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360051014713-How-to-Use-YouTube-with-OptiSigns",
+        "heading": "Deploying a YouTube App",
+        "supporting_text": "To push your YouTube app to a screen, go to the **Screens** tab, then click **Edit** next to the screen you want to display it on."
+      },
+      {
+        "article_id": "360051014713",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360051014713-How-to-Use-YouTube-with-OptiSigns",
+        "heading": "Deploying a YouTube App",
+        "supporting_text": "The **Edit Screen** pop-up will appear. Select **Asset** under **Content Type**, then hit **Change** next to **Selected Asset**."
+      },
+      {
+        "article_id": "360051014713",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360051014713-How-to-Use-YouTube-with-OptiSigns",
+        "heading": "Deploying a YouTube App",
+        "supporting_text": "The **Select Asset** window will open. Search for your YouTube app, click it, then hit **Select**."
+      },
+      {
+        "article_id": "360051014713",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360051014713-How-to-Use-YouTube-with-OptiSigns",
+        "heading": "Deploying a YouTube App",
+        "supporting_text": "Back in **Edit Screen**, hit **Save**. Your YouTube video will now play on your screen."
+      }
+    ],
+    "optibot_answer": null,
+    "optibot_citations": [],
+    "human_verified": false
+  },
+  {
+    "id": "Q002",
+    "question": "How can I let customers scan our Google Reviews display and go straight to writing a review?",
+    "category": "how_to",
+    "difficulty": "easy",
+    "is_sanity_check": false,
+    "answerable": true,
+    "expected_article_ids": [
+      "360037463934"
+    ],
+    "expected_facts": [
+      "Open Content to configure the review wall.",
+      "Enable Show QR Code.",
+      "Google Place – Write Review opens the form for writing a review.",
+      "Save the Google Reviews app."
+    ],
+    "reference_answer": "Open Content in the Google Reviews app, turn on Show QR Code and set the destination to Google Place – Write Review. Save the app.",
+    "evidence": [
+      {
+        "article_id": "360037463934",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360037463934-How-to-Use-the-Google-Reviews-App",
+        "heading": "Content",
+        "supporting_text": "Click **Content** to choose what appears on the wall:"
+      },
+      {
+        "article_id": "360037463934",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360037463934-How-to-Use-the-Google-Reviews-App",
+        "heading": "Content",
+        "supporting_text": "- **Show QR Code** - Turn this on to show a QR code on the wall.\n- **QR Code** - Where viewers go when they scan the QR code:\n- **Google Place – Write Review** - Opens Google so they can write a review of your place."
+      },
+      {
+        "article_id": "360037463934",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360037463934-How-to-Use-the-Google-Reviews-App",
+        "heading": "Advanced",
+        "supporting_text": "Now hit **Save**. You'll have created a Google Reviews app, and it will appear in your **Files/Assets**."
+      }
+    ],
+    "optibot_answer": null,
+    "optibot_citations": [],
+    "human_verified": false
+  },
+  {
+    "id": "Q003",
+    "question": "The YouTube Channel app won't accept the address with our @name in it. How can I find a working link in the page source?",
+    "category": "troubleshooting",
+    "difficulty": "medium",
+    "is_sanity_check": false,
+    "answerable": true,
+    "expected_article_ids": [
+      "360060202914"
+    ],
+    "expected_facts": [
+      "Channel-name URLs are unsupported by the YouTube Channel app.",
+      "The URL must contain the channel ID.",
+      "Open View Source on the channel page.",
+      "Use Ctrl+F to search the page source.",
+      "Search for https://www.youtube.com/channel/ to locate the ID-based URL.",
+      "The first match supplies the channel ID URL.",
+      "Paste the channel link into URL."
+    ],
+    "reference_answer": "The app needs a channel ID URL. On the channel page, right-click and choose View Source. Use Ctrl+F to find https://www.youtube.com/channel/ and copy the full channel URL from the first match into the app's URL field.",
+    "evidence": [
+      {
+        "article_id": "360060202914",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360060202914-How-to-use-YouTube-Channel-with-OptiSigns",
+        "heading": "Let's jump in and get started:",
+        "supporting_text": "**NOTE:** YouTube has made some changes to the way they format their channel URLs. There are a couple of extra steps we may need to follow to obtain the correct URL. OptiSigns YouTube applications will not work with the new URLs formatted with the channel name. (YouTube.com/channel/@[ChannelName]) We need the URL with the channel ID."
+      },
+      {
+        "article_id": "360060202914",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360060202914-How-to-use-YouTube-Channel-with-OptiSigns",
+        "heading": "Let's jump in and get started:",
+        "supporting_text": "- Navigate to the YouTube channel that you would like to display.\n- Right-click on the page and select the \"View Source\" option\n- You will be directed to a page with the same URL as before just containing the \"view-source:\" prefix. Press (CTRL+F) on your keyboard to use the find function.\n- Copy and Paste \"<https://www.youtube.com/channel/>\" into the find function search window. The first result highlighted by the find function will be the correct URL with the channel ID that is needed for the OptiSigns YouTube application."
+      },
+      {
+        "article_id": "360060202914",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360060202914-How-to-use-YouTube-Channel-with-OptiSigns",
+        "heading": "Let's jump in and get started:",
+        "supporting_text": "- URL: Paste the link to your YouTube Channel here."
+      }
+    ],
+    "optibot_answer": null,
+    "optibot_citations": [],
+    "human_verified": false
+  },
+  {
+    "id": "Q004",
+    "question": "How do I pick my own background and text colors for events on our Outlook calendar screen?",
+    "category": "how_to",
+    "difficulty": "easy",
+    "is_sanity_check": false,
+    "answerable": true,
+    "expected_article_ids": [
+      "360036250853"
+    ],
+    "expected_facts": [
+      "Uncheck Use Your Calendar Event Color in Theme Settings to expose the color controls.",
+      "Event Background Color changes the event background.",
+      "Event Text Color changes the text on the event."
+    ],
+    "reference_answer": "In Theme Settings, uncheck Use Your Calendar Event Color. Choose the colors under Event Background Color and Event Text Color.",
+    "evidence": [
+      {
+        "article_id": "360036250853",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360036250853-How-to-Use-Microsoft-Outlook-Calendar-with-OptiSigns",
+        "heading": "Theme Settings",
+        "supporting_text": "- **Use Your Calendar Event Color -** Check to keep the existing event colors from your calendar. Uncheck if you want to change them."
+      },
+      {
+        "article_id": "360036250853",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360036250853-How-to-Use-Microsoft-Outlook-Calendar-with-OptiSigns",
+        "heading": "Theme Settings",
+        "supporting_text": "- **Event Background Color -** Appears when \"Use Your Calendar Event Color\" is unchecked. This lets you change the color of how the event appears.\n- **Event Text Color -** Appears when \"Use Your Calendar Event Color\" is unchecked. This lets you change the color of how the text on the event appears."
+      }
+    ],
+    "optibot_answer": null,
+    "optibot_citations": [],
+    "human_verified": false
+  },
+  {
+    "id": "Q005",
+    "question": "We're moving our signage videos from OneDrive to Dropbox. Both folders have video syncing enabled. How does support for our WMV files compare, and what format would you recommend for both?",
+    "category": "multi_document",
+    "difficulty": "medium",
+    "is_sanity_check": false,
+    "answerable": true,
+    "expected_article_ids": [
+      "360050665253",
+      "360050665413"
+    ],
+    "expected_facts": [
+      "The OneDrive app supports WMV files.",
+      "The Dropbox app does not support WMV files.",
+      "OneDrive recommends H.264-encoded MP4 for compatibility.",
+      "Dropbox recommends H.264-encoded MP4 for compatibility."
+    ],
+    "reference_answer": "OneDrive supports WMV, but Dropbox doesn't. Both guides recommend MP4 video encoded with H.264 for best compatibility.",
+    "evidence": [
+      {
+        "article_id": "360050665253",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360050665253-How-to-Use-the-OneDrive-App",
+        "heading": "Supported Files and Limits",
+        "supporting_text": "- **Videos** - MP4, MOV, M4V, WebM, AVI, MKV and WMV files. For the best compatibility, we recommend MP4 videos encoded in H.264."
+      },
+      {
+        "article_id": "360050665413",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360050665413-How-to-Use-the-Dropbox-App",
+        "heading": "Supported Files and Limitations",
+        "supporting_text": "- **Videos** - Including **MP4**, **MOV**, **M4V**, **MKV**, **WEBM** and **AVI**. **WMV** isn't supported. For the best compatibility, we recommend MP4 videos encoded in **H.264**."
+      }
+    ],
+    "optibot_answer": null,
+    "optibot_citations": [],
+    "human_verified": false
+  },
+  {
+    "id": "Q006",
+    "question": "We'd like guests leaving the hotel to see where the roads are backed up nearby. Which app should we use, how do we center it on the hotel, and how fresh is the information?",
+    "category": "paraphrased",
+    "difficulty": "medium",
+    "is_sanity_check": false,
+    "answerable": true,
+    "expected_article_ids": [
+      "360047499893"
+    ],
+    "expected_facts": [
+      "Google Traffic shows local traffic conditions.",
+      "Location sets the center of the map.",
+      "Traffic information updates every 15 minutes."
+    ],
+    "reference_answer": "Use Google Traffic. Set Location to the hotel to center the map there. Traffic information updates every 15 minutes.",
+    "evidence": [
+      {
+        "article_id": "360047499893",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360047499893-How-to-use-Google-Traffic-App",
+        "heading": "How to use Google Traffic App",
+        "supporting_text": "You can use OptiSigns to show Traffic around your locations, this could be helpful for your employees, customers, visitors as they are coming in and out of your location."
+      },
+      {
+        "article_id": "360047499893",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360047499893-How-to-use-Google-Traffic-App",
+        "heading": "Let's jump in and get started:",
+        "supporting_text": "- Location: Center of the map where you want to display traffic around it. Note: Traffic information will be updated every 15 min."
+      }
+    ],
+    "optibot_answer": null,
+    "optibot_citations": [],
+    "human_verified": false
+  },
+  {
+    "id": "Q007",
+    "question": "How do I transfer a paid OptiSigns screen license from one customer account to another?",
+    "category": "out_of_scope",
+    "difficulty": "medium",
+    "is_sanity_check": false,
+    "answerable": false,
+    "expected_article_ids": [],
+    "expected_facts": [],
+    "reference_answer": "The available guides don't cover license transfers between accounts. Please check with OptiSigns support.",
+    "evidence": [],
+    "optibot_answer": null,
+    "optibot_citations": [],
+    "human_verified": false
+  },
+  {
+    "id": "Q008",
+    "question": "Our script writes to a private Google Sheet every minute. Why is the sign still showing old numbers, and how can I get the latest version on screen right now?",
+    "category": "troubleshooting",
+    "difficulty": "hard",
+    "is_sanity_check": false,
+    "answerable": true,
+    "expected_article_ids": [
+      "360056977214"
+    ],
+    "expected_facts": [
+      "Private sheets normally update about five minutes after the last edit.",
+      "Each new edit restarts the wait.",
+      "Continuous edits can delay updates until a pause or the next forced sync.",
+      "Saving the asset in OptiSigns triggers an immediate update."
+    ],
+    "reference_answer": "Each edit restarts a roughly five-minute wait. With constant edits, updates can wait for a pause or the next Force Sync Interval. Open the Google Sheets asset in OptiSigns and click Save to refresh it immediately.",
+    "evidence": [
+      {
+        "article_id": "360056977214",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360056977214-How-to-Use-Google-Sheets-with-OptiSigns",
+        "heading": "How Your Sheet Updates",
+        "supporting_text": "| If a private sheet is edited nonstop, for example by a script or a form that writes to it every minute, each edit restarts the 5-minute wait. The sheet then updates when the edits pause, or at the next **Force Sync Interval**. |"
+      },
+      {
+        "article_id": "360056977214",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360056977214-How-to-Use-Google-Sheets-with-OptiSigns",
+        "heading": "My Private Sheet Updates Late",
+        "supporting_text": "Updates arrive about 5 minutes after your last edit. A sheet that keeps changing pushes that back until the edits pause. To get the latest version now, open the asset and hit **Save**. To catch up more often, set a lower **Force Sync Interval**."
+      }
+    ],
+    "optibot_answer": null,
+    "optibot_citations": [],
+    "human_verified": false
+  },
+  {
+    "id": "Q009",
+    "question": "How do I make our Twitch stream fill the TV without showing viewers' comments?",
+    "category": "how_to",
+    "difficulty": "easy",
+    "is_sanity_check": false,
+    "answerable": true,
+    "expected_article_ids": [
+      "360046859534"
+    ],
+    "expected_facts": [
+      "Turning off Chat Box in the Twitch app makes the stream full screen.",
+      "Save the Twitch app settings."
+    ],
+    "reference_answer": "In the Twitch app, turn off Chat Box and click Save. This gives the stream the full screen.",
+    "evidence": [
+      {
+        "article_id": "360046859534",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360046859534-How-to-Use-the-Twitch-App",
+        "heading": "Creating a Twitch App",
+        "supporting_text": "- **Chat Box** - Shows the channel's live chat next to the stream. It's on by default; turn it off to play the stream full screen."
+      },
+      {
+        "article_id": "360046859534",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360046859534-How-to-Use-the-Twitch-App",
+        "heading": "Creating a Twitch App",
+        "supporting_text": "Now hit **Save**. You'll have created a Twitch app, and it will appear in your **Files/Assets**."
+      }
+    ],
+    "optibot_answer": null,
+    "optibot_citations": [],
+    "human_verified": false
+  },
+  {
+    "id": "Q010",
+    "question": "When I assign signage to a Teams Rooms device, how do I keep the signs on while the room is idle and hide the room info banner?",
+    "category": "how_to",
+    "difficulty": "medium",
+    "is_sanity_check": false,
+    "answerable": true,
+    "expected_article_ids": [
+      "36911639377683"
+    ],
+    "expected_facts": [
+      "Choose the signage source under Assign to rooms.",
+      "Clear Show Teams Rooms banner to remove the room information overlay.",
+      "Deselect Allow screen timeout when device is idle for continuous signage.",
+      "Choose the destination room.",
+      "Choose when to apply the changes.",
+      "Submit the assignment."
+    ],
+    "reference_answer": "In Assign to rooms, choose your source and click Next. Clear Show Teams Rooms banner and Allow screen timeout when device is idle. Choose the room and when to apply the changes, then submit.",
+    "evidence": [
+      {
+        "article_id": "36911639377683",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/36911639377683-How-to-Use-OptiSigns-with-Microsoft-Teams-Rooms",
+        "heading": "Send to a Teams Rooms Device",
+        "supporting_text": "Whichever method you've used, you'll need to send your Source to a Teams Rooms device. To begin, click **Assign to rooms**."
+      },
+      {
+        "article_id": "36911639377683",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/36911639377683-How-to-Use-OptiSigns-with-Microsoft-Teams-Rooms",
+        "heading": "Send to a Teams Rooms Device",
+        "supporting_text": "Choose the Source you made in the last step, then hit **Next**."
+      },
+      {
+        "article_id": "36911639377683",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/36911639377683-How-to-Use-OptiSigns-with-Microsoft-Teams-Rooms",
+        "heading": "Send to a Teams Rooms Device",
+        "supporting_text": "- **Show Teams Rooms banner** - Displays Room information over top of your digital signage when selected. Remove if you do not want this overlay."
+      },
+      {
+        "article_id": "36911639377683",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/36911639377683-How-to-Use-OptiSigns-with-Microsoft-Teams-Rooms",
+        "heading": "Send to a Teams Rooms Device",
+        "supporting_text": "- **Allow screen timeout when device is idle** - When selected, this will keep your default screen settings for timing it out. Deselect this if you want your signage to continuously display."
+      },
+      {
+        "article_id": "36911639377683",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/36911639377683-How-to-Use-OptiSigns-with-Microsoft-Teams-Rooms",
+        "heading": "Send to a Teams Rooms Device",
+        "supporting_text": "Here, simply choose the Room you want the signage to display it. Hit **Next**."
+      },
+      {
+        "article_id": "36911639377683",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/36911639377683-How-to-Use-OptiSigns-with-Microsoft-Teams-Rooms",
+        "heading": "Send to a Teams Rooms Device",
+        "supporting_text": "These options change when these changes will be applied. Pick one, then hit **Next**."
+      },
+      {
+        "article_id": "36911639377683",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/36911639377683-How-to-Use-OptiSigns-with-Microsoft-Teams-Rooms",
+        "heading": "Send to a Teams Rooms Device",
+        "supporting_text": "Now you’ll review all these changes. Simply hit **Submit**, and you’re done."
+      }
+    ],
+    "optibot_answer": null,
+    "optibot_citations": [],
+    "human_verified": false
+  },
+  {
+    "id": "Q011",
+    "question": "I want scheduled snapshots of our dashboard to land in a Teams channel. I've got the link from Teams Workflows. Where does it go in OptiSigns, and how can I test it without waiting for the next send?",
+    "category": "paraphrased",
+    "difficulty": "medium",
+    "is_sanity_check": false,
+    "answerable": true,
+    "expected_article_ids": [
+      "55416186918163"
+    ],
+    "expected_facts": [
+      "Open the broadcast in Settings > Broadcast.",
+      "Add Microsoft Teams under Send to.",
+      "Paste the link into Teams webhook URL.",
+      "Select Done.",
+      "Save the broadcast.",
+      "Use Run now from the broadcast menu.",
+      "A card in the Teams channel confirms delivery."
+    ],
+    "reference_answer": "Go to Settings > Broadcast and create or edit a broadcast. Add Microsoft Teams under Send to, paste the link in Teams webhook URL, click Done and save. Choose Run now from the broadcast's three-dot menu and check the channel for a card.",
+    "evidence": [
+      {
+        "article_id": "55416186918163",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/55416186918163-How-to-Get-a-Microsoft-Teams-Webhook-URL-for-OptiSigns-Broadcast",
+        "heading": "Add It to Your Broadcast",
+        "supporting_text": "1. In OptiSigns, go to **Settings** > **Broadcast** and create or edit a broadcast.\n2. Under **Send to**, add **Microsoft Teams**.\n3. Paste the URL into the **Teams webhook URL** field, select **Done**, then save the broadcast.\n4. Use **Run now** on the broadcast's **...** menu to confirm that a card appears in the channel."
+      }
+    ],
+    "optibot_answer": null,
+    "optibot_citations": [],
+    "human_verified": false
+  },
+  {
+    "id": "Q012",
+    "question": "Why does our Google Drive folder play PDFs but skip our native Google Slides deck? How can I add the public deck to a playlist without converting it, and how much time should I allow for 12 slides at 4 seconds each?",
+    "category": "multi_document",
+    "difficulty": "hard",
+    "is_sanity_check": false,
+    "answerable": true,
+    "expected_article_ids": [
+      "360049518313",
+      "360050642833"
+    ],
+    "expected_facts": [
+      "The Google Drive app skips native Google Slides files.",
+      "Use the Google Slides app from Files/Assets > Apps.",
+      "Paste the public presentation link into URL.",
+      "Click Next to access the slide settings.",
+      "Set Auto-advance slides to 4 seconds.",
+      "Save the Google Slides asset.",
+      "Add the asset to the playlist.",
+      "The playlist duration covers the entire presentation.",
+      "At 4 seconds per slide, 12 slides require at least 48 seconds."
+    ],
+    "reference_answer": "The Google Drive app skips native Google Slides files. Open Files/Assets > Apps > Google Slides, paste the public link, click Next, set Auto-advance slides to 4 seconds and save. Add the asset to the playlist and allow at least 48 seconds for the whole deck (12 × 4).",
+    "evidence": [
+      {
+        "article_id": "360049518313",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360049518313-How-to-Use-the-Google-Drive-App",
+        "heading": "Supported Files and Limits",
+        "supporting_text": "- Google Docs, Sheets and Slides files aren't synced."
+      },
+      {
+        "article_id": "360050642833",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360050642833-How-to-Use-Google-Slides-with-OptiSigns",
+        "heading": "Creating a Google Slide Asset on OptiSigns",
+        "supporting_text": "On the OptiSigns portal, go to **Files/Assets → Apps**."
+      },
+      {
+        "article_id": "360050642833",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360050642833-How-to-Use-Google-Slides-with-OptiSigns",
+        "heading": "Creating a Google Slide Asset on OptiSigns",
+        "supporting_text": "Select **Google Slides**:"
+      },
+      {
+        "article_id": "360050642833",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360050642833-How-to-Use-Google-Slides-with-OptiSigns",
+        "heading": "Public Slides",
+        "supporting_text": "When a URL to a Public slide is placed in the **URL** field in the Google Slides app and you hit **Next**, additional options will appear:"
+      },
+      {
+        "article_id": "360050642833",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360050642833-How-to-Use-Google-Slides-with-OptiSigns",
+        "heading": "Public Slides",
+        "supporting_text": "**Auto-advance slides -** Choose how quickly your slides will advance. Measured in seconds. If your Google Slide asset is the only asset assigned to your screen, once it reaches the end of the slideshow it will loop from the beginning."
+      },
+      {
+        "article_id": "360050642833",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360050642833-How-to-Use-Google-Slides-with-OptiSigns",
+        "heading": "Public Slides",
+        "supporting_text": "Hit **Save.**"
+      },
+      {
+        "article_id": "360050642833",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360050642833-How-to-Use-Google-Slides-with-OptiSigns",
+        "heading": "Using a Google Slides Asset in a Playlist",
+        "supporting_text": "Add your Google Slides asset to the Playlist:"
+      },
+      {
+        "article_id": "360050642833",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360050642833-How-to-Use-Google-Slides-with-OptiSigns",
+        "heading": "Using a Google Slides Asset in a Playlist",
+        "supporting_text": "Here, you'll want to adjust the time it plays for by clicking the column in the items table:"
+      },
+      {
+        "article_id": "360050642833",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360050642833-How-to-Use-Google-Slides-with-OptiSigns",
+        "heading": "Using a Google Slides Asset in a Playlist",
+        "supporting_text": "This time applies to the ***entire slideshow***, not just a single slide."
+      },
+      {
+        "article_id": "360050642833",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360050642833-How-to-Use-Google-Slides-with-OptiSigns",
+        "heading": "Using a Google Slides Asset in a Playlist",
+        "supporting_text": "Basically, it's number of slides (s) times the advance rate of the slideshow (a) equals the total time for it to display on the playlist (t)."
+      }
+    ],
+    "optibot_answer": null,
+    "optibot_citations": [],
+    "human_verified": false
+  },
+  {
+    "id": "Q013",
+    "question": "My Google Docs asset started showing a black screen after the file grew to 12 MB. What size should I get it down to?",
+    "category": "troubleshooting",
+    "difficulty": "easy",
+    "is_sanity_check": false,
+    "answerable": true,
+    "expected_article_ids": [
+      "360058855273"
+    ],
+    "expected_facts": [
+      "The Google Docs asset size limit is 10 MB.",
+      "An asset over that limit displays a black screen."
+    ],
+    "reference_answer": "Reduce the Google Docs asset to 10 MB or less. A file over that limit displays a black screen.",
+    "evidence": [
+      {
+        "article_id": "360058855273",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360058855273-How-to-use-Google-Docs-with-OptiSigns",
+        "heading": "That's all! Congratulations!",
+        "supporting_text": "| Make sure your asset file size **does not exceed 10MB**. If it does, it will only display a black screen. |"
+      }
+    ],
+    "optibot_answer": null,
+    "optibot_citations": [],
+    "human_verified": false
+  },
+  {
+    "id": "Q014",
+    "question": "What's the best way to get a coffee stain out of a cotton shirt?",
+    "category": "out_of_scope",
+    "difficulty": "easy",
+    "is_sanity_check": false,
+    "answerable": false,
+    "expected_article_ids": [],
+    "expected_facts": [],
+    "reference_answer": "The OptiSigns guides don't cover stain removal, so I can't recommend a cleaning method.",
+    "evidence": [],
+    "optibot_answer": null,
+    "optibot_citations": [],
+    "human_verified": false
+  },
+  {
+    "id": "Q015",
+    "question": "What privacy settings should I use on Vimeo so our training video stays hidden there but plays on our signs?",
+    "category": "how_to",
+    "difficulty": "medium",
+    "is_sanity_check": false,
+    "answerable": true,
+    "expected_article_ids": [
+      "360016254994"
+    ],
+    "expected_facts": [
+      "Set Link to Hide from Vimeo.",
+      "Set the Vimeo embed restriction to Specific domains.",
+      "Allow embedding on social-player.optisigns.com.",
+      "The hidden video can then be deployed through the Vimeo app."
+    ],
+    "reference_answer": "In Vimeo's video privacy settings, set Link to Hide from Vimeo. Under Embed, choose Specific domains and add social-player.optisigns.com. Then create and deploy the Vimeo app as usual.",
+    "evidence": [
+      {
+        "article_id": "360016254994",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360016254994-How-to-Display-Vimeo-Videos-with-OptiSigns",
+        "heading": "Displaying a Private Vimeo Video",
+        "supporting_text": "You don't have to make a video public on Vimeo to play it on your screens. In the video's privacy settings on Vimeo:"
+      },
+      {
+        "article_id": "360016254994",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360016254994-How-to-Display-Vimeo-Videos-with-OptiSigns",
+        "heading": "Displaying a Private Vimeo Video",
+        "supporting_text": "1. Under **Link**, select **Hide from Vimeo**.\n2. Under **Embed**, set **Where can the video be embedded?** to **Specific domains** and add **social-player.optisigns.com**."
+      },
+      {
+        "article_id": "360016254994",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360016254994-How-to-Display-Vimeo-Videos-with-OptiSigns",
+        "heading": "Displaying a Private Vimeo Video",
+        "supporting_text": "The video stays hidden on Vimeo, but your OptiSigns screens can still play it. Then create and deploy the Vimeo app as normal."
+      }
+    ],
+    "optibot_answer": null,
+    "optibot_citations": [],
+    "human_verified": false
+  },
+  {
+    "id": "Q016",
+    "question": "Our Teams channel is part of a loop with other announcements. How can we pick up where we left off each time the messages come back around?",
+    "category": "paraphrased",
+    "difficulty": "medium",
+    "is_sanity_check": false,
+    "answerable": true,
+    "expected_article_ids": [
+      "4417940565139"
+    ],
+    "expected_facts": [
+      "Continue Playing Content in Playlist is in the Teams app's Advanced settings.",
+      "With that option enabled, the first round plays ten items.",
+      "The second round starts at item 11.",
+      "Save the Teams settings."
+    ],
+    "reference_answer": "In the Microsoft Teams app, open Advanced and enable Continue Playing Content in Playlist. After the first ten items, the next round starts with item 11. Save the app.",
+    "evidence": [
+      {
+        "article_id": "4417940565139",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/4417940565139-How-to-Display-Microsoft-Teams-Chat-on-OptiSigns",
+        "heading": "Let's jump in and get started:",
+        "supporting_text": "Click Advanced to set:"
+      },
+      {
+        "article_id": "4417940565139",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/4417940565139-How-to-Display-Microsoft-Teams-Chat-on-OptiSigns",
+        "heading": "Let's jump in and get started:",
+        "supporting_text": "- Continue Playing Content in Playlist: In the playlist, the Teams app plays 10 items in the 1st round, and it will start with #11 item in the 2nd round."
+      },
+      {
+        "article_id": "4417940565139",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/4417940565139-How-to-Display-Microsoft-Teams-Chat-on-OptiSigns",
+        "heading": "Let's jump in and get started:",
+        "supporting_text": "When finished, click **Save**."
+      }
+    ],
+    "optibot_answer": null,
+    "optibot_citations": [],
+    "human_verified": false
+  },
+  {
+    "id": "Q017",
+    "question": "I already saved a Power BI report with three pages rotating. Why is Kiosk Mode grayed out, and what do I need to do to make that report interactive on a touch screen?",
+    "category": "troubleshooting",
+    "difficulty": "hard",
+    "is_sanity_check": false,
+    "answerable": true,
+    "expected_article_ids": [
+      "360024859713"
+    ],
+    "expected_facts": [
+      "Kiosk Mode is unavailable while multiple pages are selected.",
+      "A report app already saved with multiple pages must be recreated for Kiosk Mode.",
+      "Enable Kiosk Mode lets users interact with the report by touch.",
+      "The screen requires the Engage add-on for Kiosk Mode.",
+      "A Kiosk Mode report cannot be added to a playlist.",
+      "Assign the Kiosk Mode app directly to the screen."
+    ],
+    "reference_answer": "Page rotation disables Kiosk Mode. Since you saved multiple pages, create a new Power BI app for the report, leave rotation off and turn on Enable Kiosk Mode. The screen needs the Engage add-on. Kiosk reports can't go in playlists, so assign the app directly to the screen.",
+    "evidence": [
+      {
+        "article_id": "360024859713",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360024859713-How-to-Display-Microsoft-Power-BI-Dashboards-Reports-with-OptiSigns",
+        "heading": "Enable Kiosk Mode Is Greyed Out",
+        "supporting_text": "Kiosk Mode is not available for dashboards, or while two or more pages are selected. Clear the extra pages under **Select Pages** and try again. If you already saved the app with two or more pages, create a new Power BI app for Kiosk Mode."
+      },
+      {
+        "article_id": "360024859713",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360024859713-How-to-Display-Microsoft-Power-BI-Dashboards-Reports-with-OptiSigns",
+        "heading": "Turn On Kiosk Mode",
+        "supporting_text": "Turn on **Enable Kiosk Mode** to let viewers tap the report to filter it and switch pages. Under **Page Tabs**, choose whether the page tabs appear at the **Bottom** or on the **Left**."
+      },
+      {
+        "article_id": "360024859713",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360024859713-How-to-Display-Microsoft-Power-BI-Dashboards-Reports-with-OptiSigns",
+        "heading": "Turn On Kiosk Mode",
+        "supporting_text": "| Screens that play a Kiosk Mode report need the Engage add-on. Kiosk Mode works with reports, not dashboards, and cannot be combined with rotating pages. |"
+      },
+      {
+        "article_id": "360024859713",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360024859713-How-to-Display-Microsoft-Power-BI-Dashboards-Reports-with-OptiSigns",
+        "heading": "Save and Assign the App to a Screen",
+        "supporting_text": "A Kiosk Mode report cannot go in a playlist, so assign it to the screen directly."
+      }
+    ],
+    "optibot_answer": null,
+    "optibot_citations": [],
+    "human_verified": false
+  },
+  {
+    "id": "Q018",
+    "question": "How can I get a rolling seven-day list on our Google Calendar display, starting today and skipping events that have finished?",
+    "category": "how_to",
+    "difficulty": "medium",
+    "is_sanity_check": false,
+    "answerable": true,
+    "expected_article_ids": [
+      "360019517953"
+    ],
+    "expected_facts": [
+      "Select Schedule in Display Mode for a chronological event list.",
+      "Choose 7 Days under Schedule for a rolling seven-day window that includes today.",
+      "Only Show Ongoing and Upcoming Events hides past events."
+    ],
+    "reference_answer": "Set Display Mode to Schedule and choose 7 Days. Turn on Only Show Ongoing and Upcoming Events to hide past events.",
+    "evidence": [
+      {
+        "article_id": "360019517953",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360019517953-How-to-use-Google-Calendar-with-OptiSigns",
+        "heading": "Setting Up the Google Calendar App",
+        "supporting_text": "- **Display Mode:** Select the calendar view\n  - **Schedule** - Linear listing of every event in succession by time and date.\n    - Day: Get today's events.\n    - Week: Get current week's events.\n    - Month: Get current month's events.\n    - 7 Days: Get 7 upcoming days (including today's) events."
+      },
+      {
+        "article_id": "360019517953",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360019517953-How-to-use-Google-Calendar-with-OptiSigns",
+        "heading": "Setting Up the Google Calendar App",
+        "supporting_text": "- **Only Show Ongoing and Upcoming Events:** When checked, will remove any past events from the calendar display."
+      }
+    ],
+    "optibot_answer": null,
+    "optibot_citations": [],
+    "human_verified": false
+  },
+  {
+    "id": "Q019",
+    "question": "We have a direct HLS feed for one screen and a web page with a video that won't start without a tap for another. Which app fits each source, and what can I try for the autoplay issue?",
+    "category": "multi_document",
+    "difficulty": "hard",
+    "is_sanity_check": false,
+    "answerable": true,
+    "expected_article_ids": [
+      "8369526604435",
+      "16364134190355"
+    ],
+    "expected_facts": [
+      "Video Stream supports HLS feeds.",
+      "Enter the stream address in the Video Stream URL field.",
+      "Enter the web video URL in Streaming App.",
+      "Streaming App offers web video playback controls under Advanced.",
+      "For autoplay issues, try different combinations of Require gesture and Simulate touch after load.",
+      "Save the Streaming App settings.",
+      "Preview the saved video to test playback."
+    ],
+    "reference_answer": "Use Video Stream for the HLS feed and enter its URL. For the web page, enter the URL in Streaming App. Under Advanced, try different combinations of Require gesture and Simulate touch after load. Save and preview to test playback.",
+    "evidence": [
+      {
+        "article_id": "8369526604435",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/8369526604435-How-to-use-the-Video-Stream-app",
+        "heading": "How to use the Video Stream app",
+        "supporting_text": "With OptiSigns, you can easily display your HLS,DASH Video Stream on your Digital Screen using the Video Stream app."
+      },
+      {
+        "article_id": "8369526604435",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/8369526604435-How-to-use-the-Video-Stream-app",
+        "heading": "Let's jump in and get started:",
+        "supporting_text": "- URL: the URL link to the Video Stream link you want to display."
+      },
+      {
+        "article_id": "16364134190355",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/16364134190355-How-to-use-Streaming-App-with-OptiSigns",
+        "heading": "Let's jump in and get started:",
+        "supporting_text": "Go to **Files/Assets**, then click on **Apps**. Choose the **Streaming App:**"
+      },
+      {
+        "article_id": "16364134190355",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/16364134190355-How-to-use-Streaming-App-with-OptiSigns",
+        "heading": "Let's jump in and get started:",
+        "supporting_text": "- URL: Put your streaming URL here."
+      },
+      {
+        "article_id": "16364134190355",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/16364134190355-How-to-use-Streaming-App-with-OptiSigns",
+        "heading": "Let's jump in and get started:",
+        "supporting_text": "**Advanced:**\n\n- Render Engine: First choose your device (FireStick Normal, FireStick 4K, or Other). Then select the Normal, CrossWalk, or Advanced Webview on your type of device.\n  - Require gesture: Set webview for website with video to require touch to play\n  - Simulate touch after load: Set webview for website video require touch to play (If you experiencing video auto play issue with your website, try combination of this setting and Required user gesture)"
+      },
+      {
+        "article_id": "16364134190355",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/16364134190355-How-to-use-Streaming-App-with-OptiSigns",
+        "heading": "Let's jump in and get started:",
+        "supporting_text": "Click **Save**.  \nAfter Saving, you can Preview the video to verify."
+      }
+    ],
+    "optibot_answer": null,
+    "optibot_citations": [],
+    "human_verified": false
+  },
+  {
+    "id": "Q020",
+    "question": "How can I export a CSV from OptiSigns showing the exact times each YouTube video played on each screen last month?",
+    "category": "out_of_scope",
+    "difficulty": "hard",
+    "is_sanity_check": false,
+    "answerable": false,
+    "expected_article_ids": [],
+    "expected_facts": [],
+    "reference_answer": "The available guides don't describe a CSV export of per-screen YouTube playback times. I can't confirm whether that report is available.",
+    "evidence": [],
+    "optibot_answer": null,
+    "optibot_citations": [],
+    "human_verified": false
+  },
+  {
+    "id": "Q021",
+    "question": "How do I let people reserve a room from their phones using the Microsoft Meeting Room display outside the door?",
+    "category": "how_to",
+    "difficulty": "easy",
+    "is_sanity_check": false,
+    "answerable": true,
+    "expected_article_ids": [
+      "4406214738707"
+    ],
+    "expected_facts": [
+      "Enable Allow Booking in the Microsoft Meeting Room app.",
+      "Save the app.",
+      "Users can scan the displayed QR code.",
+      "Booking takes place in the phone's browser."
+    ],
+    "reference_answer": "In the Microsoft Meeting Room app, check Allow Booking and save. People can scan the QR code on the display and book in their phone's browser.",
+    "evidence": [
+      {
+        "article_id": "4406214738707",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/4406214738707-How-to-Use-the-Microsoft-Meeting-Room-App",
+        "heading": "Creating a Microsoft Meeting Rooms App",
+        "supporting_text": "- **Allow Booking -** Check this to allow booking of the meeting room via a QR code displayed on the screen. We will go over this more in the **Allow Booking** section of the article below."
+      },
+      {
+        "article_id": "4406214738707",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/4406214738707-How-to-Use-the-Microsoft-Meeting-Room-App",
+        "heading": "(Optional) Allow Booking",
+        "supporting_text": "You can check Allow Booking and input instruction."
+      },
+      {
+        "article_id": "4406214738707",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/4406214738707-How-to-Use-the-Microsoft-Meeting-Room-App",
+        "heading": "(Optional) Allow Booking",
+        "supporting_text": "User can scan QR code or touch the screen (if it's a tablet) to book the meeting room.\n\nIf user scan QR code, they can book the meeting from their mobile phone browser."
+      },
+      {
+        "article_id": "4406214738707",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/4406214738707-How-to-Use-the-Microsoft-Meeting-Room-App",
+        "heading": "(Optional) Allow Booking",
+        "supporting_text": "Click **Save**. You can change the wall any time by click on it in the Files/Assets tab."
+      }
+    ],
+    "optibot_answer": null,
+    "optibot_citations": [],
+    "human_verified": false
+  },
+  {
+    "id": "Q022",
+    "question": "Our PowerPoint has moving graphics and short clips. What should I upload so the audience sees the motion instead of a series of stills?",
+    "category": "paraphrased",
+    "difficulty": "easy",
+    "is_sanity_check": false,
+    "answerable": true,
+    "expected_article_ids": [
+      "4414355658899"
+    ],
+    "expected_facts": [
+      "Export the presentation as an MP4 video for upload.",
+      "The video export preserves PowerPoint animations.",
+      "The video export plays the embedded clips.",
+      "Uploading the PPT itself does not play the animations.",
+      "Uploading the PPT itself does not play the clips."
+    ],
+    "reference_answer": "Export the presentation as an MP4 and upload that video. This preserves animations and video playback. Uploading the PPT itself gives you static slides.",
+    "evidence": [
+      {
+        "article_id": "4414355658899",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/4414355658899-How-to-Use-Microsoft-PowerPoint-with-OptiSigns",
+        "heading": "Option 1: Upload a PowerPoint File",
+        "supporting_text": "Depending on how you download your PowerPoint, this option can be useful if you want your videos, animations or transitions to work. You can either download your PowerPoint as:\n\n- **A Video/MP4:** This **will play** any videos, transitions, or animations your PowerPoint may have.\n- **A PPT File:** Videos, transitions, and animations will not play, but you can adjust the duration of slides."
+      },
+      {
+        "article_id": "4414355658899",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/4414355658899-How-to-Use-Microsoft-PowerPoint-with-OptiSigns",
+        "heading": "Limitations",
+        "supporting_text": "- Videos, transitions, and animations will not play if downloaded as a PDF or PPT file. It will just be a slideshow."
+      },
+      {
+        "article_id": "4414355658899",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/4414355658899-How-to-Use-Microsoft-PowerPoint-with-OptiSigns",
+        "heading": "Best Practices for Using PowerPoint with OptiSigns",
+        "supporting_text": "- **Avoid Embedded Videos:** Videos can increase file size and cause performance issues. Instead, consider exporting your presentation as a video if animations or video playback are essential."
+      }
+    ],
+    "optibot_answer": null,
+    "optibot_citations": [],
+    "human_verified": false
+  },
+  {
+    "id": "Q023",
+    "question": "Our YouTube Live Schedule was set for 9:00, but the stream only became available at 9:02 and the TVs missed it. How does the app check for a stream, and how should we time it next time?",
+    "category": "troubleshooting",
+    "difficulty": "hard",
+    "is_sanity_check": false,
+    "answerable": true,
+    "expected_article_ids": [
+      "360060284174"
+    ],
+    "expected_facts": [
+      "The first check is at the time set in YouTube Live Schedule.",
+      "The second check is 30 seconds later.",
+      "The last check is 60 seconds after the scheduled start.",
+      "A stream first available two minutes after the start misses all three checks.",
+      "The recommended OptiSigns start time is one to two minutes after actual stream availability."
+    ],
+    "reference_answer": "The app checks at 9:00, 9:00:30 and 9:01, then stops. The 9:02 stream arrived too late. Aim to have the stream available on YouTube one to two minutes before the OptiSigns start time.",
+    "evidence": [
+      {
+        "article_id": "360060284174",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360060284174-How-to-use-YouTube-Live-Schedule-with-OptiSigns",
+        "heading": "Optional, Schedule your event to go on your signs at specific time.",
+        "supporting_text": "Assume:   - *x **=*** the time you set in the YouTube Live Schedule app - *y =* the time the actual livestream becomes available from YouTube   The app checks for live data every 30 seconds at **x**, **x+30,** and **x+60**, *then stops**.***So **x needs to be slightly later than y** (usually 1–2 minutes), otherwise it may miss the live stream."
+      },
+      {
+        "article_id": "360060284174",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360060284174-How-to-use-YouTube-Live-Schedule-with-OptiSigns",
+        "heading": "Tips & Notes:",
+        "supporting_text": "You should set your event in YouTube to live a few minutes before the actual schedule time in OptiSigns, as YouTube take a few mins to set the event live."
+      }
+    ],
+    "optibot_answer": null,
+    "optibot_citations": [],
+    "human_verified": false
+  },
+  {
+    "id": "Q024",
+    "question": "One screen should show a specific SharePoint page and another should cycle through news from the same site. Which OptiSigns app and which link should I use for each?",
+    "category": "multi_document",
+    "difficulty": "medium",
+    "is_sanity_check": false,
+    "answerable": true,
+    "expected_article_ids": [
+      "4414539282067",
+      "55450681344915"
+    ],
+    "expected_facts": [
+      "Use the SharePoint app for a specific page.",
+      "Get its URL with Share > Copy link to page > Copy.",
+      "Use SharePoint News for the site's news feed.",
+      "The news app needs the site URL ending at the site name.",
+      "A page or post link will not work as the news site URL."
+    ],
+    "reference_answer": "For the page, use SharePoint and get its URL from Share > Copy link to page > Copy. For the news feed, use SharePoint News and paste the site address only, ending at the site name. Leave off the page or post path.",
+    "evidence": [
+      {
+        "article_id": "4414539282067",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/4414539282067-Displaying-SharePoint-Sites-on-OptiSigns",
+        "heading": "Setting Up the SharePoint App",
+        "supporting_text": "Next, hit **Share**. Click **Copy link to page**."
+      },
+      {
+        "article_id": "4414539282067",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/4414539282067-Displaying-SharePoint-Sites-on-OptiSigns",
+        "heading": "Setting Up the SharePoint App",
+        "supporting_text": "The below screen should appear. Hit **Copy**."
+      },
+      {
+        "article_id": "4414539282067",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/4414539282067-Displaying-SharePoint-Sites-on-OptiSigns",
+        "heading": "Setting Up the SharePoint App",
+        "supporting_text": "Search for **SharePoint** and select the **SharePoint** app."
+      },
+      {
+        "article_id": "4414539282067",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/4414539282067-Displaying-SharePoint-Sites-on-OptiSigns",
+        "heading": "Setting Up the SharePoint App",
+        "supporting_text": "- **URL** - The address of your SharePoint page. This is the URL you copied earlier."
+      },
+      {
+        "article_id": "55450681344915",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/55450681344915-Connect-SharePoint-News-to-OptiSigns-Digital-Signage",
+        "heading": "In this article, we'll connect a Microsoft SharePoint site so its news posts display on your OptiSigns screens.",
+        "supporting_text": "Put your intranet on the wall. SharePoint News reads the news posts already published on a Microsoft SharePoint site and displays them on your screens, refreshing on its own as your team publishes."
+      },
+      {
+        "article_id": "55450681344915",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/55450681344915-Connect-SharePoint-News-to-OptiSigns-Digital-Signage",
+        "heading": "Setting Up the App",
+        "supporting_text": "Choose **SharePoint News**."
+      },
+      {
+        "article_id": "55450681344915",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/55450681344915-Connect-SharePoint-News-to-OptiSigns-Digital-Signage",
+        "heading": "Setting Up the App",
+        "supporting_text": "Give the news wall a **Name**, then paste the **SharePoint Site URL**. It must be the address of the site itself, not of a page or a post inside it:"
+      },
+      {
+        "article_id": "55450681344915",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/55450681344915-Connect-SharePoint-News-to-OptiSigns-Digital-Signage",
+        "heading": "Setting Up the App",
+        "supporting_text": "To find it, open the site in your browser and copy the address up to and including the site name, discarding anything after it."
+      }
+    ],
+    "optibot_answer": null,
+    "optibot_citations": [],
+    "human_verified": false
+  },
+  {
+    "id": "Q025",
+    "question": "I've found the comparison chart I want on Google Trends. How do I bring it into OptiSigns?",
+    "category": "how_to",
+    "difficulty": "easy",
+    "is_sanity_check": false,
+    "answerable": true,
+    "expected_article_ids": [
+      "360050664913"
+    ],
+    "expected_facts": [
+      "Open the Google Trends app from Files/Assets > Apps.",
+      "Use Share Embed on the chosen chart.",
+      "Copy the embed code from Google Trends.",
+      "Paste it in the app's Embed Code field.",
+      "Save the app."
+    ],
+    "reference_answer": "Open Files/Assets > Apps > Google Trends. On the chart in Google Trends, click Share Embed and copy the embed code. Paste it into the app's Embed Code field and save.",
+    "evidence": [
+      {
+        "article_id": "360050664913",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360050664913-How-to-use-Google-Trends-App",
+        "heading": "Let's jump in and get started:",
+        "supporting_text": "Go to Files/Assets, Click on \"Apps\"."
+      },
+      {
+        "article_id": "360050664913",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360050664913-How-to-use-Google-Trends-App",
+        "heading": "Let's jump in and get started:",
+        "supporting_text": "Click Google Trends:"
+      },
+      {
+        "article_id": "360050664913",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360050664913-How-to-use-Google-Trends-App",
+        "heading": "Let's jump in and get started:",
+        "supporting_text": "Find the trends that you want to display on your screen. Then click the Share Embed button:"
+      },
+      {
+        "article_id": "360050664913",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360050664913-How-to-use-Google-Trends-App",
+        "heading": "Let's jump in and get started:",
+        "supporting_text": "Click on the embed code and copy it."
+      },
+      {
+        "article_id": "360050664913",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360050664913-How-to-use-Google-Trends-App",
+        "heading": "Let's jump in and get started:",
+        "supporting_text": "Go back to OptiSigns and paste it in the Google Trends app:"
+      },
+      {
+        "article_id": "360050664913",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360050664913-How-to-use-Google-Trends-App",
+        "heading": "Let's jump in and get started:",
+        "supporting_text": "- Embed Code: The code you copied from Google Trends"
+      },
+      {
+        "article_id": "360050664913",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/360050664913-How-to-use-Google-Trends-App",
+        "heading": "Let's jump in and get started:",
+        "supporting_text": "Click Save."
+      }
+    ],
+    "optibot_answer": null,
+    "optibot_citations": [],
+    "human_verified": false
+  },
+  {
+    "id": "Q026",
+    "question": "Which outbound ports and hostnames should our firewall allow specifically for the OptiSigns Power BI app?",
+    "category": "out_of_scope",
+    "difficulty": "hard",
+    "is_sanity_check": false,
+    "answerable": false,
+    "expected_article_ids": [],
+    "expected_facts": [],
+    "reference_answer": "The Power BI guide doesn't list the required ports or hostnames. Please ask OptiSigns support for the exact firewall requirements.",
+    "evidence": [],
+    "optibot_answer": null,
+    "optibot_citations": [],
+    "human_verified": false
+  },
+  {
+    "id": "Q027",
+    "question": "I'm choosing between putting an Excel price list on the sign as a file or showing the web version. Which will keep working if the shop loses internet, and how would I update prices with that option?",
+    "category": "paraphrased",
+    "difficulty": "medium",
+    "is_sanity_check": false,
+    "answerable": true,
+    "expected_article_ids": [
+      "4529298306963"
+    ],
+    "expected_facts": [
+      "A directly uploaded XLSX file can play offline.",
+      "A revised workbook must be uploaded again for this method.",
+      "Excel for Web needs internet access for display."
+    ],
+    "reference_answer": "Upload the XLSX file directly for offline playback. Upload the revised file again whenever prices change. Excel for Web needs an internet connection to display the sheet.",
+    "evidence": [
+      {
+        "article_id": "4529298306963",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/4529298306963-How-to-Use-Microsoft-Excel-Online-with-OptiSigns",
+        "heading": "How to Use Microsoft Excel Online with OptiSigns",
+        "supporting_text": "1) Upload the XLSX file, and OptiSigns will convert and display on your screen (pros: can play offline, just upload files, cons: when there are changes, you need to upload the files again)"
+      },
+      {
+        "article_id": "4529298306963",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/4529298306963-How-to-Use-Microsoft-Excel-Online-with-OptiSigns",
+        "heading": "How to Use Microsoft Excel Online with OptiSigns",
+        "supporting_text": "2) Use Excel for Web (online) (pros: **you can make changes to the Excel file and screens will update automatically**, cons: need internet connection to display)"
+      }
+    ],
+    "optibot_answer": null,
+    "optibot_citations": [],
+    "human_verified": false
+  },
+  {
+    "id": "Q028",
+    "question": "I've connected YouTube Analytics to Looker Studio. How do I get our channel's own figures into a ready-made report for the YouTube Dashboard app and check that it worked?",
+    "category": "how_to",
+    "difficulty": "medium",
+    "is_sanity_check": false,
+    "answerable": true,
+    "expected_article_ids": [
+      "48626115821459"
+    ],
+    "expected_facts": [
+      "Open the YouTube Channel Report template in Looker Studio.",
+      "Select Use My Own Data.",
+      "Choose the account for the report.",
+      "Click Add.",
+      "A green dot in Use My Own Data confirms success."
+    ],
+    "reference_answer": "On the Looker Studio homepage, open YouTube Channel Report. Click Use My Own Data, choose your account and click Add. Look for a green dot in the Use My Own Data area.",
+    "evidence": [
+      {
+        "article_id": "48626115821459",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/48626115821459-How-to-Use-the-YouTube-Dashboard-App",
+        "heading": "Generating Your Dashboard from a Template",
+        "supporting_text": "Back out to the Looker Studio homepage, then select **YouTube Channel Report**.\n\nThis will generate a sample report. Click **Use My Own Data:**\n\nNow, choose the **Account,** then hit **Add.**\n\nIf done correctly, you'll see a green dot in the Use my own data area."
+      }
+    ],
+    "optibot_answer": null,
+    "optibot_citations": [],
+    "human_verified": false
+  },
+  {
+    "id": "Q029",
+    "question": "How long should I bake a loaf of sourdough in a Dutch oven?",
+    "category": "out_of_scope",
+    "difficulty": "easy",
+    "is_sanity_check": false,
+    "answerable": false,
+    "expected_article_ids": [],
+    "expected_facts": [],
+    "reference_answer": "I can't advise on baking times from the available OptiSigns documentation.",
+    "evidence": [],
+    "optibot_answer": null,
+    "optibot_citations": [],
+    "human_verified": false
+  },
+  {
+    "id": "Q030",
+    "question": "We're planning a March 2027 company event. Can we still rely on the old Microsoft Teams Live app then, and which app and link should we use to show a Teams Town hall instead?",
+    "category": "multi_document",
+    "difficulty": "hard",
+    "is_sanity_check": false,
+    "answerable": true,
+    "expected_article_ids": [
+      "4411530012307",
+      "4404053129619"
+    ],
+    "expected_facts": [
+      "Teams Live was retired in October 2026.",
+      "Teams Live will no longer function after February 28, 2027.",
+      "The Microsoft Teams Meeting app supports Teams Town hall.",
+      "Use Share event to copy the Town hall Join link.",
+      "Paste that Join link into the Teams Meeting app."
+    ],
+    "reference_answer": "The guide says Teams Live was retired in October 2026 and will stop working after February 28, 2027. For the Town hall, open Share event, copy the Join link and paste it into the Microsoft Teams Meeting app in OptiSigns.",
+    "evidence": [
+      {
+        "article_id": "4411530012307",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/4411530012307-How-to-Use-Microsoft-Teams-Live-app-with-OptiSigns",
+        "heading": "How to Use Microsoft Teams Live app with OptiSigns",
+        "supporting_text": "| Microsoft Teams Live has been retired as of October 2026. This will no longer function entirely after February 28, 2027. |"
+      },
+      {
+        "article_id": "4404053129619",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/4404053129619-How-to-Use-the-Microsoft-Teams-Meeting-App",
+        "heading": "How to Use the Microsoft Teams Meeting App",
+        "supporting_text": "Click **Files/Assets -> Apps**, type \"Teams Meeting\" in the search box, and select Microsoft Teams Meeting"
+      },
+      {
+        "article_id": "4404053129619",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/4404053129619-How-to-Use-the-Microsoft-Teams-Meeting-App",
+        "heading": "How to Use the Microsoft Teams Meeting App",
+        "supporting_text": "Give your MS Teams Meeting app a name and paste the URL in there:"
+      },
+      {
+        "article_id": "4404053129619",
+        "article_url": "https://support.optisigns.com/hc/en-us/articles/4404053129619-How-to-Use-the-Microsoft-Teams-Meeting-App",
+        "heading": "How to Use the Microsoft Teams Meeting App",
+        "supporting_text": "This can also be done with Teams Town hall. For a Town hall, click **Share event**, then copy the **Join link** URL and paste this into OptiSigns."
+      }
+    ],
+    "optibot_answer": null,
+    "optibot_citations": [],
+    "human_verified": false
+  }
+]
