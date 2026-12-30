@@ -10,6 +10,7 @@ from src.indexing.upload_state import UploadState
 
 
 MODEL = "gpt-6-luna"
+MAX_RESULTS = 5
 
 SYSTEM_PROMPT = """You are OptiBot, the customer-support bot for OptiSigns.com.
 • Tone: helpful, factual, concise.
@@ -39,7 +40,18 @@ def get_cited_file_ids(message) -> list[str]:
     return file_ids
 
 
-def ask_question(client: OpenAI, question: str, store_id: str) -> dict:
+class FileSearchError(RuntimeError):
+    """A failed search must not be scored as a correct refusal."""
+
+
+def ask_question(
+    client: OpenAI,
+    question: str,
+    store_id: str,
+    *,
+    allow_missing_search: bool = False,
+    allow_missing_results: bool = False,
+) -> dict:
     """Return both the answer and the evidence from the same request."""
     if not question.strip():
         raise ValueError("The question cannot be empty.")
@@ -47,7 +59,7 @@ def ask_question(client: OpenAI, question: str, store_id: str) -> dict:
     file_search = {
         "type": "file_search",
         "vector_store_ids": [store_id],
-        "max_num_results": 5,
+        "max_num_results": MAX_RESULTS,
     }
 
     start_time = time.perf_counter()
@@ -66,25 +78,59 @@ def ask_question(client: OpenAI, question: str, store_id: str) -> dict:
     if response.status != "completed":
         raise RuntimeError(f"Response did not complete. Status: {response.status}")
 
-    search = None
+    search_statuses = []
+    missing_results = False
+    queries = []
+    results = []
     cited_file_ids = []
+    refusals = []
+    has_final_message = False
     for item in response.output:
         if item.type == "file_search_call":
-            search = item
+            search_statuses.append(item.status)
+            queries.extend(item.queries or [])
+            # A completed response can contain a search still marked "searching".
+            # Only a refusal-only evaluation can proceed without final evidence.
+            if item.status == "searching" and allow_missing_results:
+                missing_results = True
+                continue
+            if item.status != "completed":
+                raise FileSearchError(f"File Search {item.id} returned status={item.status}")
+            if item.results is None:
+                # Missing retrieval details are different from a confirmed empty list.
+                if not allow_missing_results:
+                    raise FileSearchError(f"File Search {item.id} completed without a results field")
+                missing_results = True
+                continue
+            for match in item.results:
+                results.append(match.model_dump())
         elif item.type == "message":
+            if item.status == "completed":
+                has_final_message = True
             cited_file_ids.extend(get_cited_file_ids(item))
+            for part in item.content:
+                if part.type == "refusal":
+                    refusals.append(part.refusal)
 
-    if search is None or search.status != "completed" or search.results is None:
-        raise RuntimeError("File Search did not return a completed search with results.")
-    if not response.output_text.strip():
+    if not search_statuses and not allow_missing_search:
+        raise FileSearchError("The model skipped File Search.")
+    answer = response.output_text
+    if not answer.strip() and refusals:
+        answer = "\n".join(refusals)
+    if missing_results and (not has_final_message or not answer.strip()):
+        raise FileSearchError(f"No final answer to grade. File Search statuses: {search_statuses}")
+    if not answer.strip():
         raise RuntimeError("The model returned no answer.")
 
     return {
         "question": question,
         "model": response.model,
-        "answer": response.output_text,
-        "queries": search.queries,
-        "results": [result.model_dump() for result in search.results],
+        "answer": answer,
+        "search_calls": len(search_statuses),
+        "search_statuses": search_statuses,
+        "missing_results": missing_results,
+        "queries": queries,
+        "results": results[:MAX_RESULTS],
         "cited_file_ids": cited_file_ids,
         "usage": response.usage.model_dump() if response.usage else None,
         "latency_seconds": round(elapsed_seconds, 3),

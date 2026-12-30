@@ -157,6 +157,71 @@ class AssistantTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "File Search"):
             ask_question(self.client, SAMPLE_QUESTION, "vs_default")
 
+    def test_benchmark_records_skipped_search_without_fabricating_results(self):
+        self.output = [self.message]
+        result = ask_question(self.client, SAMPLE_QUESTION, "vs_default", allow_missing_search=True)
+        self.assertEqual(result["search_calls"], 0)
+        self.assertEqual(result["results"], [])
+
+    def test_missing_results_are_allowed_only_when_grading_a_refusal(self):
+        self.search["results"] = None
+        with self.assertRaisesRegex(RuntimeError, "completed without a results field"):
+            ask_question(self.client, "Question", "vs_default")
+
+        result = ask_question(self.client, "Question", "vs_default", allow_missing_results=True)
+        self.assertTrue(result["missing_results"])
+        self.assertEqual(result["answer"], "Select YouTube in Apps.")
+        self.assertEqual(result["search_calls"], 1)
+
+    def test_structured_refusal_survives_missing_search_details(self):
+        self.search["results"] = None
+        self.message["content"] = [{"type": "refusal", "refusal": "No documented answer."}]
+        result = ask_question(self.client, "Question", "vs_default", allow_missing_results=True)
+        self.assertEqual(result["answer"], "No documented answer.")
+
+    def test_failed_search_is_never_a_refusal(self):
+        self.search["status"] = "failed"
+        self.search["results"] = None
+        with self.assertRaisesRegex(RuntimeError, "status=failed"):
+            ask_question(self.client, "Question", "vs_default", allow_missing_results=True)
+
+    def test_searching_requires_evidence_for_chat_and_answerable_questions(self):
+        self.search["status"] = "searching"
+        for benchmark in (False, True):
+            with self.assertRaisesRegex(RuntimeError, "status=searching"):
+                ask_question(self.client, "Question", "vs_default", allow_missing_search=benchmark)
+
+    def test_refusal_grading_keeps_raw_answer_but_drops_unfinished_search_hits(self):
+        self.search["status"] = "searching"
+        result = ask_question(self.client, "Question", "vs_static", allow_missing_results=True)
+        self.assertEqual(result["answer"], "Select YouTube in Apps.")
+        self.assertEqual(result["search_statuses"], ["searching"])
+        self.assertEqual(result["queries"], self.search["queries"])
+        self.assertTrue(result["missing_results"])
+        self.assertEqual(result["results"], [])
+        self.assertEqual(result["search_calls"], 1)
+        self.assertEqual(len(self.requests), 1)
+
+    def test_searching_without_final_answer_is_not_a_refusal(self):
+        self.search["status"] = "searching"
+        self.search["results"] = None
+        self.message["status"] = "incomplete"
+        with self.assertRaisesRegex(RuntimeError, "No final answer"):
+            ask_question(self.client, "Question", "vs_hybrid", allow_missing_results=True)
+        self.output = [self.search]
+        with self.assertRaisesRegex(RuntimeError, "No final answer"):
+            ask_question(self.client, "Question", "vs_hybrid", allow_missing_results=True)
+
+    def test_multiple_searches_keep_first_five_results_and_count_every_call(self):
+        second = self.search.copy()
+        second["id"] = "fs_2"
+        second["results"] = [{"file_id": f"file-{i}", "score": 0.5} for i in range(2, 8)]
+        self.output = [self.search, second, self.message]
+        result = ask_question(self.client, SAMPLE_QUESTION, "vs_default")
+        self.assertEqual(result["search_calls"], 2)
+        file_ids = [match["file_id"] for match in result["results"]]
+        self.assertEqual(file_ids, ["file-1", "file-2", "file-3", "file-4", "file-5"])
+
     def test_missing_or_unfinished_store_is_rejected(self):
         manifest = self.folder / "manifest.json"
         with self.assertRaisesRegex(ValueError, "missing"):
