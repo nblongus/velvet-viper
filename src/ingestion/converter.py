@@ -3,7 +3,7 @@
 from bs4 import BeautifulSoup, Tag
 from markdownify import MarkdownConverter
 
-from zendesk import Article
+from src.ingestion.zendesk import Article
 
 
 IMAGE_EXTENSIONS = ("png", "jpg", "jpeg", "gif", "webp", "svg", "bmp", "avif")

@@ -10,9 +10,9 @@ from unittest.mock import patch
 import httpx2
 from openai import APIConnectionError, OpenAI
 
-from chunker import count_tokens
+from src.chunking.chunker import count_tokens
+from src.indexing.upload_state import Document, UploadState
 from upload import load_documents, upload_benchmark
-from upload_state import Document, UploadState
 
 
 class FakeOpenAI:

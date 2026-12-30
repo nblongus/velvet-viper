@@ -12,7 +12,8 @@ from unittest.mock import patch
 import httpx2
 from openai import OpenAI
 
-from assistant import SAMPLE_QUESTION, SYSTEM_PROMPT, ask_question, format_answer, get_store_id, main
+from chat import SAMPLE_QUESTION, main
+from src.chatbot.assistant import SYSTEM_PROMPT, ask_question, format_answer, get_store_id
 
 
 class AssistantTests(unittest.TestCase):
@@ -132,10 +133,10 @@ class AssistantTests(unittest.TestCase):
         saved = directory / "last_answer_default.json"
 
         with (
-            patch("assistant.PROJECT_ROOT", self.folder),
+            patch("chat.PROJECT_ROOT", self.folder),
             patch.dict(os.environ, {"OPENAI_API_KEY": "offline-test"}),
-            patch("assistant.OpenAI", return_value=self.client),
-            patch("sys.argv", ["assistant.py", "--save"]),
+            patch("chat.OpenAI", return_value=self.client),
+            patch("sys.argv", ["chat.py", "--save"]),
             redirect_stdout(StringIO()),
         ):
             self.assertFalse(saved.exists())

@@ -3,8 +3,8 @@ import unittest
 import httpx
 from bs4 import BeautifulSoup
 
-from converter import convert_body, render_article, replace_images_with_descriptions
-from zendesk import Article, fetch_section
+from src.ingestion.converter import convert_body, render_article, replace_images_with_descriptions
+from src.ingestion.zendesk import Article, fetch_section
 
 
 class ZendeskTests(unittest.TestCase):

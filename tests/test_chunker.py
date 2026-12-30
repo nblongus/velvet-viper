@@ -1,6 +1,12 @@
 import unittest
 
-from chunker import MAX_CHUNK_TOKENS, chunk_article, count_tokens, parse_article_metadata, read_blocks
+from src.chunking.chunker import (
+    MAX_CHUNK_TOKENS,
+    chunk_article,
+    count_tokens,
+    parse_article_metadata,
+    read_blocks,
+)
 
 
 HEADER = "# Test guide\n\nArticle URL: https://example.com/guide\n\nSection: Apps\n\n"

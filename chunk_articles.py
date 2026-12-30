@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from chunker import MAX_CHUNK_TOKENS, chunk_article, count_tokens
+from src.chunking.chunker import MAX_CHUNK_TOKENS, chunk_article, count_tokens
 
 
 def main() -> None:

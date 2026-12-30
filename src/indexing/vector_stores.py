@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 from openai import OpenAI
 
-from upload_state import Document, UploadState
+from src.indexing.upload_state import Document, UploadState
 
 
 STORE_METADATA = {"project": "velvet-viper", "purpose": "chunking-benchmark"}

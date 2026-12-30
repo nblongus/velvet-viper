@@ -4,8 +4,8 @@ from pathlib import Path
 
 import httpx
 
-from converter import render_article
-from zendesk import SECTION_NAMES, fetch_section
+from src.ingestion.converter import render_article
+from src.ingestion.zendesk import SECTION_NAMES, fetch_section
 
 
 def main() -> None:

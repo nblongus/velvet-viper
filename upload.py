@@ -2,15 +2,14 @@
 
 import argparse
 import json
-from dotenv import load_dotenv
-
 from pathlib import Path
 
+from dotenv import load_dotenv
 from openai import OpenAI, OpenAIError
 
-from chunker import chunk_parsed_article, count_tokens, parse_article_metadata
-from upload_state import Document, UploadState, upload_files
-from vector_stores import (
+from src.chunking.chunker import chunk_parsed_article, count_tokens, parse_article_metadata
+from src.indexing.upload_state import Document, UploadState, upload_files
+from src.indexing.vector_stores import (
     DEFAULT,
     HYBRID,
     STATIC,
