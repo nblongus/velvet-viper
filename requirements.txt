@@ -5,3 +5,4 @@ markdown-it-py==4.4.0
 tiktoken==0.14.0
 openai==3.76.1
 python-dotenv
+pydantic==2.14.4
