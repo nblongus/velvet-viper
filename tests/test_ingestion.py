@@ -1,13 +1,47 @@
 import unittest
+from unittest.mock import call, patch
 
 import httpx
 from bs4 import BeautifulSoup
 
 from src.ingestion.converter import convert_body, render_article, replace_images_with_descriptions
 from src.ingestion.zendesk import Article, fetch_section
+from src.retry import retry_delay
 
 
 class ZendeskTests(unittest.TestCase):
+    def test_retry_after_accepts_bounded_integer_seconds_only(self):
+        for header in (None, "", "-1", "1.5", "nan", "Wed, 31 Dec 2026 10:00:00 GMT"):
+            self.assertEqual(retry_delay(header, 4), 4)
+        self.assertEqual(retry_delay(" 05 ", 1), 5)
+        self.assertEqual(retry_delay("0", 2), 0)
+        self.assertEqual(retry_delay("3600", 1), 30)
+        self.assertEqual(retry_delay("9" * 5000, 1), 30)
+
+    @patch("src.retry.time.sleep")
+    def test_retries_only_the_failed_page_with_bounded_wait(self, sleep):
+        urls = []
+        second_page = "https://support.optisigns.com/articles?page=2"
+
+        def respond(request):
+            urls.append(str(request.url))
+            if len(urls) == 1:
+                return httpx.Response(200, json={
+                    "articles": [], "meta": {"has_more": True}, "links": {"next": second_page}
+                })
+            if len(urls) == 2:
+                raise httpx.ReadTimeout("Timeout", request=request)
+            if len(urls) == 3:
+                return httpx.Response(429, headers={"Retry-After": "3600"})
+            if len(urls) == 4:
+                return httpx.Response(503, headers={"Retry-After": "bad date"})
+            return httpx.Response(200, json={"articles": [], "meta": {"has_more": False}})
+
+        with httpx.Client(transport=httpx.MockTransport(respond)) as client:
+            self.assertEqual(list(fetch_section(client, 42)), [])
+        self.assertEqual(urls[1:], [second_page] * 4)
+        self.assertEqual(sleep.call_args_list, [call(1), call(30), call(4)])
+
     def test_follows_cursor_verbatim_until_last_page(self):
         second_page_url = "https://support.optisigns.com/articles?page%5Bafter%5D=abc%2B123"
         requested_urls = []
@@ -52,7 +86,8 @@ class ZendeskTests(unittest.TestCase):
         self.assertEqual(articles[0].section_name, "Google Apps")
         self.assertEqual(articles[1].section_name, "Google Apps")
 
-    def test_failed_request_is_not_treated_as_an_empty_section(self):
+    @patch("src.retry.time.sleep")
+    def test_failed_request_is_not_treated_as_an_empty_section(self, sleep):
         def respond_with_rate_limit(request):
             return httpx.Response(429)
 
@@ -60,6 +95,7 @@ class ZendeskTests(unittest.TestCase):
         with httpx.Client(transport=transport) as client:
             with self.assertRaises(httpx.HTTPStatusError):
                 list(fetch_section(client, 42))
+        self.assertEqual(sleep.call_args_list, [call(1), call(2), call(4)])
 
 
 class MarkdownTests(unittest.TestCase):
