@@ -126,13 +126,19 @@ def sync_article(
 
 def sync_articles(
     client: OpenAI, store_id: str, documents: list[Document], *, dry_run: bool
-) -> None:
+) -> dict[str, int]:
     if not documents:
         raise ValueError("Refusing to sync an empty crawl.")
     store = retry(lambda: client.vector_stores.retrieve(store_id))
     if store.id != store_id or store.name != STATIC.name or store.status != "completed":
         raise RuntimeError("VECTOR_STORE_ID must point to an active vv-static store.")
+    return sync_verified_store(client, store_id, documents, dry_run=dry_run)
 
+
+def sync_verified_store(
+    client: OpenAI, store_id: str, documents: list[Document], *, dry_run: bool
+) -> dict[str, int]:
+    """The caller must verify the production or temporary store before syncing."""
     attachments = read_attachments(client, store_id)
     versions = group_versions(client, documents, attachments)
     plans = []
@@ -141,7 +147,7 @@ def sync_articles(
 
     missing = versions.keys() - {document.article_id for document in documents}
     for article_id in sorted(missing):
-        print(f"WARNING: Article {article_id} missing from Zendesk sections. Keeping it in vv-static.")
+        print(f"WARNING: Article {article_id} missing from Zendesk sections. Keeping it in the store.")
 
     uploaded = {}
     if not dry_run and any(plan.current is None for plan in plans):
@@ -173,3 +179,10 @@ def sync_articles(
     )
     if failures:
         raise RuntimeError(f"{len(failures)} article(s) failed. {failures[0]}")
+    return {
+        "added": counts["added"],
+        "updated": counts["updated"],
+        "skipped": counts["skipped"],
+        "failed": len(failures),
+        "missing": len(missing),
+    }
