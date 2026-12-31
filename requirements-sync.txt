@@ -1,0 +1,6 @@
+httpx==0.29.0
+beautifulsoup4==4.15.0
+markdownify==1.2.4
+openai==3.76.1
+python-dotenv==1.2.5
+pydantic==2.14.4

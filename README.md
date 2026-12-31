@@ -21,18 +21,53 @@ python -m unittest discover -s tests -v
 
 Tests mock Zendesk and OpenAI. On first use, `tiktoken` may download its vocabulary.
 
+## Run the daily job with Docker
+
+Copy `.env.sample` to `.env` and set `OPENAI_API_KEY` and `VECTOR_STORE_ID`
+for the existing `vv-static` store. Preview first, then run the sync once.
+
+```powershell
+docker build -t velvet-viper:sync .
+docker run --rm --env-file .env velvet-viper:sync --dry-run
+docker run --rm --env-file .env velvet-viper:sync
+```
+
+The container runs `python main.py`, writes plain text logs to stdout and exits
+with code 0 on success. For daily runs, use an external scheduler.
+Supply both variables at runtime. The image includes only the sync code and
+its dependencies. To keep a local export without credentials, run
+`docker run --rm -v "${PWD}/articles:/app/articles" velvet-viper:sync --export`.
+
 ## Workflow and source layout
 
 | Run from the repository root | Source | Result |
 | --- | --- | --- |
-| `python main.py` | `src/ingestion/` | Fetch three Zendesk sections and write cleaned Markdown to `articles/<id>.md`. |
+| `python main.py --dry-run` | `src/sync/` | Read Zendesk and `vv-static` to preview added, updated and skipped counts. |
+| `python main.py` | `src/sync/` | Sync new and changed articles to `vv-static` once and exit. |
+| `python main.py --export` | `src/ingestion/` | Write cleaned Markdown to `articles/<id>.md` for inspection or benchmarking. |
 | `python chunk_articles.py` | `src/chunking/` | Build hybrid chunks. `chunks/manifest.json` lists the current files and token counts. |
 | `python upload.py` | `src/indexing/` | Validate local files and preview the upload without contacting OpenAI. |
 | `python upload.py --apply` | `src/indexing/` | Upload documents and verify indexing in all three stores. |
 | `python chat.py --store static` | `src/chatbot/` | Ask “How do I add a YouTube video?” using the selected store. |
 
-The last two commands use the paid API. Set `OPENAI_API_KEY` in the environment or
-create `.env` from `.env.sample` and enter the key there.
+Local sync uses the same variables. Export works without credentials. The benchmark
+and chat commands use `OPENAI_API_KEY`. Upload, indexing and chat can incur costs.
+
+Sync reads all three Zendesk sections into memory and compares each article ID
+and Markdown SHA-256 with the store attributes. It keeps missing articles with a
+warning and stops before writing if the crawl fails or returns zero articles.
+It verifies replacements before detaching old versions and preserves shared files.
+
+Network errors and HTTP 429/500/502/503/504 trigger up to three retries after
+1, 2 and 4 seconds. An integer `Retry-After` overrides the delay up to 30 seconds.
+Before repeating a write, the job checks what reached OpenAI. Missing attributes
+can be recovered from an exact match on article ID and Markdown hash.
+
+Check the final `added`, `updated`, `skipped`, `failed` and `missing` counts in
+stdout. A failed article keeps its prior version if indexing fails. Other articles
+can finish and the process exits nonzero. Rerun the same command to resume.
+
+## Ask a question
 
 ```powershell
 python chat.py "How do I enable captions?" --store static --save
@@ -53,9 +88,9 @@ its source and headings within 900 tokens. Sections under 150 tokens are merged 
 possible. Only paragraph and token splits can repeat up to 100 body tokens.
 Hybrid uploads one file per local chunk with server settings 4096/0.
 
-Run one uploader at a time. Rerun after an interruption to reconcile
-`state/upload_manifest.json` with remote attributes and hashed filenames.
-Reindexing can temporarily affect search.
+Run one uploader at a time. Only the benchmark uploader uses
+`state/upload_manifest.json` for recovery. Daily sync reads the store directly
+and reuses uploads by hashed filename after an interruption.
 
 The [Static index audit](evaluation/vv-static-audit.json) verified 35 completed
 files. Searches filtered by article ID returned 85 distinct passages covering

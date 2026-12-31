@@ -1,0 +1,10 @@
+# Send only the daily job to the builder. Credentials stay on the host.
+**
+!requirements-sync.txt
+!main.py
+!src
+src/**
+!src/retry.py
+!src/ingestion/*.py
+!src/indexing/*.py
+!src/sync/*.py
