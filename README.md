@@ -25,7 +25,7 @@ then `python upload.py --apply`. Ask the sample question with
 
 Static uses 900-token chunks and 100-token overlap to preserve most sections and
 limit repetition. It scored 97.4% completeness on 13 answerable questions.
-[Benchmark](evaluation/report.md) · [Index audit](evaluation/vv-static-audit.json)
+[Benchmark](evaluation/report.md) · [Index audit (35 files, 85 observed chunks)](evaluation/vv-static-audit.json)
 
 ## Daily sync
 
